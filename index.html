@@ -12,92 +12,43 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --teal: #0F7A5A;
-  --teal-mid: #1D9E75;
-  --teal-dim: #1D9E75;
-  --teal-glow: rgba(29,158,117,0.1);
-  --teal-glow2: rgba(29,158,117,0.07);
-  --amber: #B45A00;
-  --amber-dim: rgba(180,90,0,0.08);
-  --red: #C0392B;
-  --red-dim: rgba(192,57,43,0.08);
-  --bg: #f4f6f9;
-  --bg2: #eef0f5;
-  --bg3: #e6e9f0;
-  --card: #ffffff;
-  --card-border: rgba(0,0,0,0.08);
-  --text: #1a2340;
-  --text2: rgba(26,35,64,0.55);
-  --text3: rgba(26,35,64,0.35);
+  --teal: #0F7A5A; --teal-mid: #1D9E75; --teal-dim: #1D9E75;
+  --teal-glow: rgba(29,158,117,0.1); --teal-glow2: rgba(29,158,117,0.07);
+  --amber: #B45A00; --amber-dim: rgba(180,90,0,0.08);
+  --red: #C0392B; --red-dim: rgba(192,57,43,0.08);
+  --bg: #f4f6f9; --bg2: #eef0f5; --bg3: #e6e9f0;
+  --card: #ffffff; --card-border: rgba(0,0,0,0.08);
+  --text: #1a2340; --text2: rgba(26,35,64,0.55); --text3: rgba(26,35,64,0.35);
   --safe: env(safe-area-inset-bottom, 0px);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; overflow: hidden; background: var(--bg); font-family: 'DM Sans', sans-serif; color: var(--text); }
-
-/* APP SHELL */
 .app { display: flex; flex-direction: column; height: 100dvh; height: -webkit-fill-available; }
 .status-bar { height: env(safe-area-inset-top, 44px); background: var(--bg); flex-shrink: 0; }
-
-/* HEADER */
-.header {
-  flex-shrink: 0;
-  padding: 10px 20px 12px;
-  background: var(--bg);
-  display: flex; align-items: center; justify-content: space-between;
-  border-bottom: 0.5px solid var(--card-border);
-}
+.header { flex-shrink: 0; padding: 10px 20px 12px; background: var(--bg); display: flex; align-items: center; justify-content: space-between; border-bottom: 0.5px solid var(--card-border); }
 .header-brand { display: flex; align-items: center; gap: 10px; }
 .logo { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #0F6E56, #1D9E75); display: flex; align-items: center; justify-content: center; }
 .logo svg { width: 18px; height: 18px; }
 .brand-name { font-size: 17px; font-weight: 600; letter-spacing: -0.3px; }
 .brand-sub { font-size: 10px; color: var(--teal); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
-.device-pill {
-  display: flex; align-items: center; gap: 6px;
-  background: rgba(29,158,117,0.08); border: 0.5px solid rgba(29,158,117,0.25);
-  border-radius: 20px; padding: 5px 10px; font-size: 11px; color: #0F6E56; font-weight: 500;
-}
+.device-pill { display: flex; align-items: center; gap: 6px; background: rgba(29,158,117,0.08); border: 0.5px solid rgba(29,158,117,0.25); border-radius: 20px; padding: 5px 10px; font-size: 11px; color: #0F6E56; font-weight: 500; }
 .pulse { width: 6px; height: 6px; border-radius: 50%; background: #1D9E75; animation: blink 1.8s infinite; }
 @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
-
-/* CONTENT */
 .content { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
 .screen { display: none; padding: 16px; padding-bottom: calc(80px + var(--safe)); animation: fadeUp 0.22s ease; }
 .screen.active { display: block; }
 @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
-
-/* BOTTOM NAV */
-.bottom-nav {
-  flex-shrink: 0;
-  background: rgba(244,246,249,0.97);
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  border-top: 0.5px solid var(--card-border);
-  display: flex;
-  padding-bottom: var(--safe);
-}
-.nav-item {
-  flex: 1; display: flex; flex-direction: column; align-items: center;
-  padding: 10px 4px 8px; gap: 4px; background: none; border: none;
-  color: var(--text3); font-size: 10px; font-family: 'DM Sans', sans-serif;
-  cursor: pointer; transition: color 0.15s; font-weight: 500;
-}
+.bottom-nav { flex-shrink: 0; background: rgba(244,246,249,0.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 0.5px solid var(--card-border); display: flex; padding-bottom: var(--safe); }
+.nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 10px 4px 8px; gap: 4px; background: none; border: none; color: var(--text3); font-size: 10px; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: color 0.15s; font-weight: 500; }
 .nav-item.active { color: var(--teal); }
 .nav-icon { font-size: 22px; line-height: 1; }
-
-/* CARDS */
-.card {
-  background: var(--card); border: 0.5px solid var(--card-border);
-  border-radius: 18px; padding: 16px; margin-bottom: 12px;
-  position: relative; overflow: hidden;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-}
+.card { background: var(--card); border: 0.5px solid var(--card-border); border-radius: 18px; padding: 16px; margin-bottom: 12px; position: relative; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 .card-accent { border-left: 3px solid #1D9E75; }
 .card-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text2); margin-bottom: 12px; font-weight: 500; display: flex; align-items: center; justify-content: space-between; }
 .pill { font-size: 10px; padding: 3px 8px; border-radius: 20px; font-weight: 600; letter-spacing: 0.05em; }
 .pill-teal { background: rgba(29,158,117,0.1); color: #0F6E56; }
 .pill-amber { background: rgba(180,90,0,0.08); color: #854f0b; }
 .pill-red { background: rgba(192,57,43,0.08); color: #C0392B; }
-
-/* SCORE RING */
 .score-section { display: flex; align-items: center; gap: 20px; padding: 4px 0 8px; }
 .ring-wrap { position: relative; width: 100px; height: 100px; flex-shrink: 0; }
 .ring-wrap svg { transform: rotate(-90deg); }
@@ -110,82 +61,45 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); font-family:
 .bar-track { flex: 1; height: 5px; background: rgba(0,0,0,0.07); border-radius: 3px; overflow: hidden; }
 .bar-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
 .bar-val { font-size: 11px; font-weight: 600; width: 32px; text-align: right; font-family: 'DM Mono', monospace; }
-
-/* METRIC GRID */
 .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 .metric-card { background: var(--card); border: 0.5px solid var(--card-border); border-radius: 16px; padding: 14px 14px 12px; }
 .metric-val { font-size: 26px; font-weight: 600; line-height: 1; margin: 4px 0 3px; font-family: 'DM Mono', monospace; }
 .metric-lbl { font-size: 11px; color: var(--text2); }
 .metric-sub { font-size: 10px; color: var(--text3); }
-.teal { color: var(--teal); }
-.amber { color: var(--amber); }
-.red { color: var(--red); }
-
-/* BIG DB DISPLAY */
+.teal { color: var(--teal); } .amber { color: var(--amber); } .red { color: var(--red); }
 .db-big { font-size: 72px; font-weight: 600; font-family: 'DM Mono', monospace; color: #1D9E75; text-align: center; line-height: 1; letter-spacing: -2px; transition: color 0.3s; }
 .db-unit { font-size: 18px; color: var(--text2); }
 .db-bar-track { height: 8px; background: rgba(0,0,0,0.07); border-radius: 4px; overflow: hidden; margin: 14px 0 6px; }
 .db-bar-fill { height: 100%; border-radius: 4px; background: var(--teal); transition: width 0.25s ease, background 0.3s; }
 .db-desc { font-size: 13px; color: var(--text2); text-align: center; min-height: 18px; }
-
-/* BIG BUTTON */
-.btn-main {
-  width: 100%; padding: 16px; border-radius: 16px; border: none;
-  background: var(--teal-mid, #1D9E75); color: #ffffff; font-size: 16px; font-weight: 600;
-  font-family: 'DM Sans', sans-serif; cursor: pointer; margin-top: 12px;
-  transition: opacity 0.15s, transform 0.1s; letter-spacing: -0.2px;
-}
+.btn-main { width: 100%; padding: 16px; border-radius: 16px; border: none; background: var(--teal-mid, #1D9E75); color: #ffffff; font-size: 16px; font-weight: 600; font-family: 'DM Sans', sans-serif; cursor: pointer; margin-top: 12px; transition: opacity 0.15s, transform 0.1s; letter-spacing: -0.2px; }
 .btn-main:active { transform: scale(0.97); opacity: 0.9; }
 .btn-main:disabled { background: rgba(29,158,117,0.2); color: rgba(26,35,64,0.35); }
-.btn-outline {
-  width: 100%; padding: 14px; border-radius: 14px;
-  border: 1px solid var(--card-border); background: var(--card);
-  color: var(--text); font-size: 14px; font-weight: 500;
-  font-family: 'DM Sans', sans-serif; cursor: pointer; margin-top: 8px;
-  transition: background 0.15s;
-}
+.btn-outline { width: 100%; padding: 14px; border-radius: 14px; border: 1px solid var(--card-border); background: var(--card); color: var(--text); font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; margin-top: 8px; transition: background 0.15s; }
 .btn-outline:active { background: rgba(0,0,0,0.05); }
 .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .btn-half { padding: 14px 10px; border-radius: 14px; border: 1px solid var(--card-border); background: var(--bg2); color: var(--text); font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; text-align: center; transition: all 0.15s; }
 .btn-half:active { transform: scale(0.96); }
 .btn-half.heard { background: rgba(29,158,117,0.09); border-color: #1D9E75; color: #0F6E56; }
 .btn-half.missed { background: rgba(192,57,43,0.07); border-color: #C0392B; color: #C0392B; }
-
-/* AUDIOGRAM */
 .freq-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
-.freq-btn {
-  padding: 14px 6px; border-radius: 14px; border: 0.5px solid var(--card-border);
-  background: var(--card); color: var(--text2); font-size: 13px; font-weight: 500;
-  font-family: 'DM Sans', sans-serif; cursor: pointer; text-align: center;
-  transition: all 0.15s; display: flex; flex-direction: column; align-items: center; gap: 3px;
-}
+.freq-btn { padding: 14px 6px; border-radius: 14px; border: 0.5px solid var(--card-border); background: var(--card); color: var(--text2); font-size: 13px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; text-align: center; transition: all 0.15s; display: flex; flex-direction: column; align-items: center; gap: 3px; }
 .freq-btn.playing { border-color: #1D9E75; color: #0F6E56; background: rgba(29,158,117,0.08); }
 .freq-btn.heard { border-color: #1D9E75; background: rgba(29,158,117,0.08); color: #0F6E56; }
 .freq-btn.missed { border-color: #C0392B; background: rgba(192,57,43,0.07); color: #C0392B; }
 .freq-hz { font-size: 9px; opacity: 0.6; }
 canvas.audiogram { width: 100%; height: 160px; border-radius: 12px; background: rgba(0,0,0,0.02); border: 0.5px solid var(--card-border); display: block; }
-
-/* TINNITUS */
 .slider-section { margin: 14px 0; }
 .slider-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
 .slider-name { font-size: 13px; color: var(--text2); }
 .slider-val { font-size: 18px; font-weight: 600; color: var(--teal); font-family: 'DM Mono', monospace; }
-input[type=range] {
-  -webkit-appearance: none; width: 100%; height: 6px;
-  background: rgba(0,0,0,0.1); border-radius: 3px; outline: none;
-}
-input[type=range]::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%;
-  background: #1D9E75; box-shadow: 0 2px 8px rgba(29,158,117,0.3);
-  cursor: pointer;
-}
+input[type=range] { -webkit-appearance: none; width: 100%; height: 6px; background: rgba(0,0,0,0.1); border-radius: 3px; outline: none; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #1D9E75; box-shadow: 0 2px 8px rgba(29,158,117,0.3); cursor: pointer; }
 .history-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 0.5px solid var(--card-border); }
 .history-item:last-child { border-bottom: none; }
 .history-label { font-size: 14px; font-weight: 500; }
 .history-sub { font-size: 11px; color: var(--text2); margin-top: 2px; }
 .history-date { font-size: 11px; color: var(--text3); }
-
-/* OAE SCAN */
 .scan-anim { display: flex; flex-direction: column; align-items: center; padding: 24px 0; gap: 16px; }
 .scan-circle { width: 110px; height: 110px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.1); background: var(--bg2); display: flex; align-items: center; justify-content: center; position: relative; }
 .scan-ring { position: absolute; inset: -6px; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--teal); animation: spin 1.4s linear infinite; display: none; }
@@ -200,8 +114,6 @@ input[type=range]::-webkit-slider-thumb {
 .snr-freq-lbl { font-size: 10px; color: var(--text3); }
 .snr-db { font-size: 18px; font-weight: 600; font-family: 'DM Mono', monospace; }
 .snr-tag { font-size: 9px; font-weight: 600; }
-
-/* DEVICE */
 .device-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 0.5px solid var(--card-border); }
 .device-row:last-child { border-bottom: none; }
 .device-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(29,158,117,0.09); display: flex; align-items: center; justify-content: center; font-size: 18px; margin-right: 12px; flex-shrink: 0; }
@@ -215,33 +127,71 @@ input[type=range]::-webkit-slider-thumb {
 .dome-name { font-size: 13px; font-weight: 600; }
 .dome-sub { font-size: 11px; color: var(--text2); margin-top: 3px; }
 .dome-indicator { font-size: 10px; margin-top: 6px; }
-
-/* CHART */
 canvas.chart-canvas { width: 100%; display: block; border-radius: 8px; }
-
-/* ALERT BANNER */
 .alert { padding: 12px 14px; border-radius: 12px; font-size: 13px; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 8px; }
 .alert-info { background: rgba(29,158,117,0.08); border: 0.5px solid rgba(29,158,117,0.2); color: #0F6E56; }
 .alert-warn { background: rgba(180,90,0,0.07); border: 0.5px solid rgba(180,90,0,0.18); color: #854f0b; }
 .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
-
-/* SECTION DIVIDER */
 .section-head { font-size: 18px; font-weight: 600; margin: 4px 0 14px; letter-spacing: -0.4px; }
-
-/* SCROLL TABLE */
-.scroll-hint { text-align: center; font-size: 10px; color: var(--text3); padding: 4px; }
-
-/* TOAST */
-.toast {
-  position: fixed; bottom: calc(90px + var(--safe)); left: 50%; transform: translateX(-50%) translateY(20px);
-  background: #1D9E75; color: #ffffff; padding: 10px 20px; border-radius: 24px;
-  font-size: 13px; font-weight: 600; opacity: 0; transition: all 0.25s; pointer-events: none; white-space: nowrap; z-index: 100;
-}
+.toast { position: fixed; bottom: calc(90px + var(--safe)); left: 50%; transform: translateX(-50%) translateY(20px); background: #1D9E75; color: #ffffff; padding: 10px 20px; border-radius: 24px; font-size: 13px; font-weight: 600; opacity: 0; transition: all 0.25s; pointer-events: none; white-space: nowrap; z-index: 100; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── NEW: ear/type toggle shared style ── */
+.seg-toggle { display: flex; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--card-border); margin-bottom: 14px; }
+.seg-btn { flex: 1; padding: 11px 8px; border: none; font-size: 13px; font-weight: 600; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: all 0.18s; background: var(--card); color: var(--text3); }
+.seg-btn.active-teal { background: #1D9E75; color: #fff; }
+.seg-btn.active-red  { background: #e53e3e; color: #fff; }
+.seg-btn.active-blue { background: #3b82f6; color: #fff; }
+
+/* ── NEW: calibration steps ── */
+.cal-step { display: flex; gap: 14px; margin-bottom: 18px; align-items: flex-start; }
+.cal-num { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: var(--bg2); color: var(--text3); border: 1.5px solid var(--card-border); transition: all 0.2s; }
+.cal-num.done { background: #1D9E75; color: #fff; border-color: #1D9E75; }
+.cal-num.active { background: rgba(29,158,117,0.12); color: #0F6E56; border-color: #1D9E75; }
+.cal-body { flex: 1; padding-top: 3px; }
+.cal-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.cal-desc { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+/* ── NEW: report checkboxes ── */
+.report-item { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-bottom: 0.5px solid var(--card-border); cursor: pointer; }
+.report-item:last-child { border-bottom: none; }
+.report-check { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--card-border); display: flex; align-items: center; justify-content: center; font-size: 12px; transition: all 0.15s; flex-shrink: 0; }
+.report-check.on { background: #1D9E75; border-color: #1D9E75; color: #fff; }
+.share-row { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; border: 0.5px solid var(--card-border); background: var(--card); cursor: pointer; margin-bottom: 8px; transition: background 0.15s; }
+.share-row:active { background: var(--bg2); }
+.share-icon { font-size: 22px; }
+.share-label { font-size: 14px; font-weight: 500; }
+.share-sub { font-size: 11px; color: var(--text2); margin-top: 1px; }
+
+/* ── Harry banner ── */
+.harry-banner { display: flex; align-items: center; gap: 12px; background: rgba(29,158,117,0.06); border: 0.5px solid rgba(29,158,117,0.18); border-radius: 16px; padding: 14px; margin-bottom: 14px; cursor: pointer; }
+.harry-emoji { font-size: 32px; animation: hBounce 2s ease-in-out infinite; display: inline-block; }
+@keyframes hBounce { 0%,100%{transform:rotate(-8deg)} 50%{transform:rotate(8deg)} }
+.harry-text { flex: 1; }
+.harry-name { font-size: 13px; font-weight: 600; color: #0F6E56; }
+.harry-msg { font-size: 12px; color: var(--text2); margin-top: 2px; line-height: 1.4; }
+.harry-arrow { font-size: 16px; color: var(--text3); }
+
+/* ── Harry chat overlay ── */
+.chat-overlay { position: fixed; inset: 0; background: rgba(26,35,64,0.45); z-index: 200; display: none; align-items: flex-end; }
+.chat-overlay.open { display: flex; }
+.chat-sheet { background: var(--card); border-radius: 24px 24px 0 0; width: 100%; max-height: 75vh; display: flex; flex-direction: column; padding-bottom: var(--safe); animation: slideUp 0.28s ease; }
+@keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+.chat-header { display: flex; align-items: center; gap: 10px; padding: 16px 20px 12px; border-bottom: 0.5px solid var(--card-border); }
+.chat-messages { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.chat-bubble { max-width: 80%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.5; }
+.chat-bubble.harry { background: rgba(29,158,117,0.08); color: #0F6E56; border-bottom-left-radius: 4px; align-self: flex-start; }
+.chat-bubble.user { background: #1D9E75; color: #fff; border-bottom-right-radius: 4px; align-self: flex-end; }
+.chat-input-row { display: flex; gap: 8px; padding: 10px 16px 14px; border-top: 0.5px solid var(--card-border); }
+.chat-input { flex: 1; border: 0.5px solid var(--card-border); border-radius: 20px; padding: 10px 16px; font-size: 14px; font-family: 'DM Sans', sans-serif; outline: none; background: var(--bg); }
+.chat-send { background: #1D9E75; color: #fff; border: none; border-radius: 20px; padding: 10px 18px; font-size: 14px; cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 600; }
+.typing-dots span { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #1D9E75; margin: 0 2px; animation: tdot 1s infinite; }
+.typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes tdot { 0%,80%,100%{transform:scale(0.6);opacity:.4} 40%{transform:scale(1);opacity:1} }
 </style>
 </head>
 <body>
-
 <div class="app">
   <div class="status-bar"></div>
 
@@ -270,15 +220,23 @@ canvas.chart-canvas { width: 100%; display: block; border-radius: 8px; }
     <div class="screen active" id="screen-home">
       <div class="section-head">Good morning 👋</div>
 
+      <!-- Harry banner -->
+      <div class="harry-banner" onclick="openHarry('home')">
+        <span class="harry-emoji">👂</span>
+        <div class="harry-text">
+          <div class="harry-name">Harry · Your Cochlear Guide</div>
+          <div class="harry-msg">Your score's up 2 points this week. Ask me why!</div>
+        </div>
+        <span class="harry-arrow">›</span>
+      </div>
+
       <div class="card">
         <div class="card-title">Cochlear fitness <span class="pill pill-teal">This week</span></div>
         <div class="score-section">
           <div class="ring-wrap">
             <svg width="100" height="100" viewBox="0 0 100 100">
               <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(0,0,0,0.06)" stroke-width="8"/>
-              <circle cx="50" cy="50" r="42" fill="none" stroke="#1D9E75" stroke-width="8"
-                stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="46"
-                style="transition: stroke-dashoffset 1s ease"/>
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#1D9E75" stroke-width="8" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="46" style="transition:stroke-dashoffset 1s ease"/>
             </svg>
             <div class="ring-center">
               <div class="ring-num">84</div>
@@ -286,186 +244,88 @@ canvas.chart-canvas { width: 100%; display: block; border-radius: 8px; }
             </div>
           </div>
           <div class="score-bars">
-            <div class="bar-row">
-              <span class="bar-label" style="font-size:10px">2 kHz</span>
-              <div class="bar-track"><div class="bar-fill" style="width:89%; background:var(--teal)"></div></div>
-              <span class="bar-val teal">89%</span>
-            </div>
-            <div class="bar-row">
-              <span class="bar-label" style="font-size:10px">3 kHz</span>
-              <div class="bar-track"><div class="bar-fill" style="width:85%; background:var(--teal)"></div></div>
-              <span class="bar-val teal">85%</span>
-            </div>
-            <div class="bar-row">
-              <span class="bar-label" style="font-size:10px">4 kHz</span>
-              <div class="bar-track"><div class="bar-fill" style="width:76%; background:var(--amber)"></div></div>
-              <span class="bar-val amber">76%</span>
-            </div>
-            <div class="bar-row">
-              <span class="bar-label" style="font-size:10px">6 kHz</span>
-              <div class="bar-track"><div class="bar-fill" style="width:61%; background:var(--amber)"></div></div>
-              <span class="bar-val amber">61%</span>
-            </div>
+            <div class="bar-row"><span class="bar-label" style="font-size:10px">2 kHz</span><div class="bar-track"><div class="bar-fill" style="width:89%;background:var(--teal)"></div></div><span class="bar-val teal">89%</span></div>
+            <div class="bar-row"><span class="bar-label" style="font-size:10px">3 kHz</span><div class="bar-track"><div class="bar-fill" style="width:85%;background:var(--teal)"></div></div><span class="bar-val teal">85%</span></div>
+            <div class="bar-row"><span class="bar-label" style="font-size:10px">4 kHz</span><div class="bar-track"><div class="bar-fill" style="width:76%;background:var(--amber)"></div></div><span class="bar-val amber">76%</span></div>
+            <div class="bar-row"><span class="bar-label" style="font-size:10px">6 kHz</span><div class="bar-track"><div class="bar-fill" style="width:61%;background:var(--amber)"></div></div><span class="bar-val amber">61%</span></div>
           </div>
         </div>
       </div>
 
       <div class="metric-grid">
-        <div class="metric-card">
-          <div class="metric-lbl">Noise dose</div>
-          <div class="metric-val amber" id="dash-dose">34%</div>
-          <div class="metric-sub">NIOSH daily limit</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-lbl">Right now</div>
-          <div class="metric-val teal" id="dash-db">— dB</div>
-          <div class="metric-sub">Live level</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-lbl">Last OAE</div>
-          <div class="metric-val teal">+2.1</div>
-          <div class="metric-sub">dB vs last week</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-lbl">Tinnitus</div>
-          <div class="metric-val" style="font-size:18px; color:var(--text)">6 kHz</div>
-          <div class="metric-sub">Stable this week</div>
-        </div>
+        <div class="metric-card"><div class="metric-lbl">Noise dose</div><div class="metric-val amber" id="dash-dose">34%</div><div class="metric-sub">NIOSH daily limit</div></div>
+        <div class="metric-card"><div class="metric-lbl">Right now</div><div class="metric-val teal" id="dash-db">— dB</div><div class="metric-sub">Live level</div></div>
+        <div class="metric-card"><div class="metric-lbl">Last OAE</div><div class="metric-val teal">+2.1</div><div class="metric-sub">dB vs last week</div></div>
+        <div class="metric-card"><div class="metric-lbl">Tinnitus</div><div class="metric-val" style="font-size:18px;color:var(--text)">6 kHz</div><div class="metric-sub">Stable this week</div></div>
       </div>
 
       <div class="card">
         <div class="card-title">8-week score trend</div>
-        <div style="position:relative; height:120px">
-          <canvas id="trendChart" class="chart-canvas" role="img" aria-label="8 week cochlear fitness trend"></canvas>
-        </div>
+        <div style="position:relative;height:120px"><canvas id="trendChart" class="chart-canvas"></canvas></div>
       </div>
 
       <div class="card">
         <div class="card-title">Recent activity</div>
-        <div class="history-item">
-          <div>
-            <div class="history-label">Noise alert — 88 dB peak</div>
-            <div class="history-sub">Exposure exceeded 20 min</div>
-          </div>
-          <div class="history-date">Today</div>
-        </div>
-        <div class="history-item">
-          <div>
-            <div class="history-label">OAE scan complete</div>
-            <div class="history-sub">Score improved to 84</div>
-          </div>
-          <div class="history-date">3 days</div>
-        </div>
-        <div class="history-item">
-          <div>
-            <div class="history-label">Tinnitus snapshot saved</div>
-            <div class="history-sub">6 kHz · Level 4 — stable</div>
-          </div>
-          <div class="history-date">1 week</div>
-        </div>
+        <div class="history-item"><div><div class="history-label">Noise alert — 88 dB peak</div><div class="history-sub">Exposure exceeded 20 min</div></div><div class="history-date">Today</div></div>
+        <div class="history-item"><div><div class="history-label">OAE scan complete</div><div class="history-sub">Score improved to 84</div></div><div class="history-date">3 days</div></div>
+        <div class="history-item"><div><div class="history-label">Tinnitus snapshot saved</div><div class="history-sub">6 kHz · Level 4 — stable</div></div><div class="history-date">1 week</div></div>
       </div>
     </div>
 
     <!-- NOISE DOSIMETRY -->
     <div class="screen" id="screen-noise">
       <div class="section-head">Noise dosimetry</div>
-
       <div class="card card-accent">
         <div class="card-title">Live sound level <span class="pill pill-teal" id="noise-pill">Ready</span></div>
         <div class="db-big" id="db-display">—<span class="db-unit"> dB</span></div>
-        <div class="db-bar-track" style="margin:16px 0 8px">
-          <div class="db-bar-fill" id="db-bar" style="width:0%"></div>
-        </div>
+        <div class="db-bar-track" style="margin:16px 0 8px"><div class="db-bar-fill" id="db-bar" style="width:0%"></div></div>
         <div class="db-desc" id="db-desc">Tap below to begin measuring via your MFi device</div>
         <button class="btn-main" id="mic-btn" onclick="toggleMic()">▶ Start monitoring</button>
       </div>
-
       <div class="metric-grid">
-        <div class="metric-card">
-          <div class="metric-lbl">Daily dose</div>
-          <div class="metric-val amber" id="daily-dose">34%</div>
-          <div class="metric-sub">NIOSH 85 dB REL</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-lbl">Hourly avg</div>
-          <div class="metric-val">71 dB</div>
-          <div class="metric-sub">Past 60 min</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-lbl">Today peak</div>
-          <div class="metric-val red">88 dB</div>
-          <div class="metric-sub">11:42 AM</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-lbl">Weekly</div>
-          <div class="metric-val teal">18%</div>
-          <div class="metric-sub">Cumulative dose</div>
-        </div>
+        <div class="metric-card"><div class="metric-lbl">Daily dose</div><div class="metric-val amber" id="daily-dose">34%</div><div class="metric-sub">NIOSH 85 dB REL</div></div>
+        <div class="metric-card"><div class="metric-lbl">Hourly avg</div><div class="metric-val">71 dB</div><div class="metric-sub">Past 60 min</div></div>
+        <div class="metric-card"><div class="metric-lbl">Today peak</div><div class="metric-val red">88 dB</div><div class="metric-sub">11:42 AM</div></div>
+        <div class="metric-card"><div class="metric-lbl">Weekly</div><div class="metric-val teal">18%</div><div class="metric-sub">Cumulative dose</div></div>
       </div>
-
       <div class="card">
         <div class="card-title">Hourly exposure today</div>
-        <div style="position:relative; height:120px">
-          <canvas id="doseChart" class="chart-canvas" role="img" aria-label="Hourly noise exposure bar chart"></canvas>
-        </div>
+        <div style="position:relative;height:120px"><canvas id="doseChart" class="chart-canvas"></canvas></div>
       </div>
-
-      <div class="alert alert-warn">
-        <div class="alert-icon">⚠</div>
-        <div>88 dB peak recorded at 11:42 AM. Cumulative exposure building — consider a break if noise continues.</div>
-      </div>
+      <div class="alert alert-warn"><div class="alert-icon">⚠</div><div>88 dB peak recorded at 11:42 AM. Cumulative exposure building — consider a break if noise continues.</div></div>
     </div>
 
     <!-- HEARING TEST -->
     <div class="screen" id="screen-hearing">
       <div class="section-head">Hearing threshold</div>
-
       <div class="card">
         <div class="card-title">In-situ audiogram <span class="pill pill-teal" id="audio-pill">Threshold search</span></div>
-        <p style="font-size:13px; color:var(--text2); margin-bottom:10px; line-height:1.5">Select ear, then tap a frequency to begin the threshold search. Respond after each tone.</p>
-
-        <!-- EAR TOGGLE -->
-        <div id="ear-toggle" style="display:flex; border-radius:14px; overflow:hidden; border:1.5px solid var(--card-border); margin-bottom:12px;">
-          <button id="ear-btn-R" onclick="selectEar('R')"
-            style="flex:1; padding:11px 8px; border:none; font-size:14px; font-weight:700; font-family:'DM Sans',sans-serif; cursor:pointer; transition:all 0.18s;
-                   background:#e53e3e; color:#fff; border-radius:12px 0 0 12px; letter-spacing:0.02em;">
-            R &nbsp;Right
-          </button>
-          <button id="ear-btn-L" onclick="selectEar('L')"
-            style="flex:1; padding:11px 8px; border:none; font-size:14px; font-weight:700; font-family:'DM Sans',sans-serif; cursor:pointer; transition:all 0.18s;
-                   background:var(--card); color:var(--text3); border-radius:0 12px 12px 0; letter-spacing:0.02em;">
-            L &nbsp;Left
-          </button>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:10px;line-height:1.5">Select ear, then tap a frequency to begin the threshold search.</p>
+        <div id="ear-toggle" style="display:flex;border-radius:14px;overflow:hidden;border:1.5px solid var(--card-border);margin-bottom:12px;">
+          <button id="ear-btn-R" onclick="selectEar('R')" style="flex:1;padding:11px 8px;border:none;font-size:14px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.18s;background:#e53e3e;color:#fff;border-radius:12px 0 0 12px;letter-spacing:0.02em;">R &nbsp;Right</button>
+          <button id="ear-btn-L" onclick="selectEar('L')" style="flex:1;padding:11px 8px;border:none;font-size:14px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.18s;background:var(--card);color:var(--text3);border-radius:0 12px 12px 0;letter-spacing:0.02em;">L &nbsp;Left</button>
         </div>
-
         <canvas id="audiogramCanvas" class="audiogram" width="340" height="180"></canvas>
-
-        <!-- Audiogram legend -->
-        <div style="display:flex; gap:16px; justify-content:center; margin:6px 0 10px; font-size:10px; color:var(--text2);">
+        <div style="display:flex;gap:16px;justify-content:center;margin:6px 0 10px;font-size:10px;color:var(--text2);">
           <span style="display:flex;align-items:center;gap:4px;"><span style="color:#e53e3e;font-weight:700;font-size:13px;">O</span> Right ear</span>
           <span style="display:flex;align-items:center;gap:4px;"><span style="color:#3b82f6;font-weight:700;font-size:13px;">X</span> Left ear</span>
           <span style="display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:16px;height:0;border-top:1.5px dashed rgba(100,200,150,0.5)"></span> Normal</span>
         </div>
-
-        <!-- Current level indicator -->
-        <div id="level-indicator" style="display:none; margin:0 0 10px; padding:12px 14px; border-radius:12px; background:rgba(29,158,117,0.07); border:0.5px solid rgba(29,158,117,0.2);">
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
-            <span id="ear-indicator-label" style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#e53e3e;">RIGHT EAR</span>
-            <span style="font-size:11px; color:var(--text2);" id="search-freq-label">—</span>
+        <div id="level-indicator" style="display:none;margin:0 0 10px;padding:12px 14px;border-radius:12px;background:rgba(29,158,117,0.07);border:0.5px solid rgba(29,158,117,0.2);">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+            <span id="ear-indicator-label" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#e53e3e;">RIGHT EAR</span>
+            <span style="font-size:11px;color:var(--text2);" id="search-freq-label">—</span>
           </div>
-          <div style="display:flex; align-items:baseline; gap:6px;">
-            <span id="current-db-display" style="font-size:36px; font-weight:600; font-family:'DM Mono',monospace; line-height:1; color:var(--teal);">40</span>
-            <span style="font-size:14px; color:var(--text2);">dB HL</span>
-            <div style="flex:1; margin-left:8px;">
-              <div style="height:5px; background:rgba(0,0,0,0.08); border-radius:3px; overflow:hidden; margin-bottom:4px;">
-                <div id="level-bar" style="height:100%; background:var(--teal); border-radius:3px; transition:width 0.3s ease; width:50%;"></div>
-              </div>
-              <div style="font-size:10px; color:var(--text3); display:flex; justify-content:space-between;"><span>0 dB</span><span>80 dB</span></div>
+          <div style="display:flex;align-items:baseline;gap:6px;">
+            <span id="current-db-display" style="font-size:36px;font-weight:600;font-family:'DM Mono',monospace;line-height:1;color:var(--teal);">40</span>
+            <span style="font-size:14px;color:var(--text2);">dB HL</span>
+            <div style="flex:1;margin-left:8px;">
+              <div style="height:5px;background:rgba(0,0,0,0.08);border-radius:3px;overflow:hidden;margin-bottom:4px;"><div id="level-bar" style="height:100%;background:var(--teal);border-radius:3px;transition:width 0.3s ease;width:50%;"></div></div>
+              <div style="font-size:10px;color:var(--text3);display:flex;justify-content:space-between;"><span>0 dB</span><span>80 dB</span></div>
             </div>
           </div>
-          <div id="bracket-dots" style="display:flex; gap:4px; margin-top:8px; flex-wrap:wrap;"></div>
+          <div id="bracket-dots" style="display:flex;gap:4px;margin-top:8px;flex-wrap:wrap;"></div>
         </div>
-
         <div class="freq-grid" id="freq-grid">
           <button class="freq-btn" onclick="startThresholdSearch(250,this)"><span>250</span><span class="freq-hz">Hz</span></button>
           <button class="freq-btn" onclick="startThresholdSearch(500,this)"><span>500</span><span class="freq-hz">Hz</span></button>
@@ -476,65 +336,83 @@ canvas.chart-canvas { width: 100%; display: block; border-radius: 8px; }
           <button class="freq-btn" onclick="startThresholdSearch(6000,this)"><span>6k</span><span class="freq-hz">Hz</span></button>
           <button class="freq-btn" onclick="startThresholdSearch(8000,this)"><span>8k</span><span class="freq-hz">Hz</span></button>
         </div>
-
-        <p style="font-size:12px; color:var(--text2); text-align:center; margin:8px 0 4px; min-height:18px;" id="audio-prompt">Select a frequency to start threshold search</p>
-
-        <div class="btn-row" id="response-btns" style="opacity:0.35; pointer-events:none;">
+        <p style="font-size:12px;color:var(--text2);text-align:center;margin:8px 0 4px;min-height:18px;" id="audio-prompt">Select a frequency to start threshold search</p>
+        <div class="btn-row" id="response-btns" style="opacity:0.35;pointer-events:none;">
           <button class="btn-half heard" id="btn-heard" onclick="markHeard()">✓ I heard it</button>
           <button class="btn-half missed" id="btn-missed" onclick="markMissed()">✗ Can't hear</button>
         </div>
-
-        <div id="replay-row" style="display:none; margin-top:8px;">
-          <button class="btn-outline" onclick="replayCurrentTone()">↻ Replay tone</button>
-        </div>
-
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
-          <button class="btn-outline" onclick="resetEar('R')" style="font-size:12px; color:#e53e3e; border-color:#e53e3e;">↺ Reset Right</button>
-          <button class="btn-outline" onclick="resetEar('L')" style="font-size:12px; color:#3b82f6; border-color:#3b82f6;">↺ Reset Left</button>
+        <div id="replay-row" style="display:none;margin-top:8px;"><button class="btn-outline" onclick="replayCurrentTone()">↻ Replay tone</button></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+          <button class="btn-outline" onclick="resetEar('R')" style="font-size:12px;color:#e53e3e;border-color:#e53e3e;">↺ Reset Right</button>
+          <button class="btn-outline" onclick="resetEar('L')" style="font-size:12px;color:#3b82f6;border-color:#3b82f6;">↺ Reset Left</button>
         </div>
       </div>
-
       <div id="threshold-summary" style="display:none;" class="card">
         <div class="card-title" id="summary-title">Threshold results</div>
         <div id="threshold-rows"></div>
-        <div class="alert alert-info" style="margin-top:10px; margin-bottom:0">
-          <div class="alert-icon">ℹ</div>
-          <div>Thresholds are the softest level you reliably detected. Normal hearing ≤ 25 dB HL across frequencies.</div>
-        </div>
+        <div class="alert alert-info" style="margin-top:10px;margin-bottom:0"><div class="alert-icon">ℹ</div><div>Thresholds are the softest level you reliably detected. Normal hearing ≤ 25 dB HL across frequencies.</div></div>
       </div>
-
-      <div class="alert alert-info" id="audio-complete" style="display:none">
-        <div class="alert-icon">✓</div>
-        <div>Audiogram complete — all frequencies tested. Thresholds saved to your health history.</div>
-      </div>
+      <div class="alert alert-info" id="audio-complete" style="display:none"><div class="alert-icon">✓</div><div>Audiogram complete — all frequencies tested. Thresholds saved to your health history.</div></div>
     </div>
 
-        <!-- TINNITUS -->
+    <!-- TINNITUS (UPDATED) -->
     <div class="screen" id="screen-tinnitus">
       <div class="section-head">Tinnitus profile</div>
 
       <div class="card card-accent">
-        <div class="card-title">A/B pitch matching <span class="pill pill-teal">Live tone</span></div>
-        <p style="font-size:13px; color:var(--text2); margin-bottom:16px; line-height:1.5">Adjust the sliders until the reference tone matches your tinnitus. Plays through your MFi device.</p>
+        <div class="card-title">A/B pitch & noise matching <span class="pill pill-teal">Live tone</span></div>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.5">Select ear and sound type, then adjust until the reference matches your tinnitus.</p>
 
-        <div class="slider-section">
-          <div class="slider-header">
-            <span class="slider-name">Pitch</span>
-            <span class="slider-val" id="pitch-val">6,000 Hz</span>
-          </div>
-          <input type="range" min="1000" max="12000" value="6000" step="100" id="pitch-slider" oninput="updatePitch()">
+        <!-- Ear selector -->
+        <p style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--text2);margin-bottom:8px;">Which ear?</p>
+        <div class="seg-toggle" id="tin-ear-toggle">
+          <button class="seg-btn active-red" id="tin-ear-R" onclick="setTinEar('R')">R · Right</button>
+          <button class="seg-btn" id="tin-ear-L" onclick="setTinEar('L')" style="border-left:1px solid var(--card-border);">L · Left</button>
+          <button class="seg-btn" id="tin-ear-B" onclick="setTinEar('B')" style="border-left:1px solid var(--card-border);">Both</button>
         </div>
 
-        <div class="slider-section">
-          <div class="slider-header">
-            <span class="slider-name">Loudness</span>
-            <span class="slider-val" id="loud-val">4 / 10</span>
+        <!-- Sound type -->
+        <p style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--text2);margin-bottom:8px;">Sound type</p>
+        <div class="seg-toggle" id="tin-type-toggle">
+          <button class="seg-btn active-teal" id="tin-type-tonal" onclick="setTinType('tonal')">〰 Tonal / ringing</button>
+          <button class="seg-btn" id="tin-type-noise" onclick="setTinType('noise')" style="border-left:1px solid var(--card-border);">≋ Noise / hissing</button>
+        </div>
+
+        <!-- TONAL branch -->
+        <div id="tin-tonal-section">
+          <div class="slider-section">
+            <div class="slider-header"><span class="slider-name">Pitch</span><span class="slider-val" id="pitch-val">6,000 Hz</span></div>
+            <input type="range" min="1000" max="12000" value="6000" step="100" id="pitch-slider" oninput="updatePitch()">
           </div>
-          <input type="range" min="1" max="10" value="4" step="1" id="loud-slider" oninput="updateLoud()">
+          <div class="slider-section">
+            <div class="slider-header"><span class="slider-name">Loudness</span><span class="slider-val" id="loud-val">4 / 10</span></div>
+            <input type="range" min="1" max="10" value="4" step="1" id="loud-slider" oninput="updateLoud()">
+          </div>
+        </div>
+
+        <!-- NOISE branch -->
+        <div id="tin-noise-section" style="display:none;">
+          <p style="font-size:13px;color:var(--text2);margin-bottom:10px;">Select the noise type closest to your tinnitus:</p>
+          <div id="noise-type-btns" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+            <button class="btn-half" style="text-align:left;padding:12px 14px;" onclick="setNoiseType('white',this)"><strong>White noise</strong><br><span style="font-size:11px;font-weight:400;color:var(--text2)">Hiss across all frequencies — like static</span></button>
+            <button class="btn-half" style="text-align:left;padding:12px 14px;" onclick="setNoiseType('pink',this)"><strong>Pink noise</strong><br><span style="font-size:11px;font-weight:400;color:var(--text2)">Warmer hiss — like rainfall or a fan</span></button>
+            <button class="btn-half" style="text-align:left;padding:12px 14px;" onclick="setNoiseType('narrowband',this)"><strong>Narrow-band noise</strong><br><span style="font-size:11px;font-weight:400;color:var(--text2)">Hiss centred around one pitch region</span></button>
+            <button class="btn-half" style="text-align:left;padding:12px 14px;" onclick="setNoiseType('pulsatile',this)"><strong>Pulsatile / whooshing</strong><br><span style="font-size:11px;font-weight:400;color:var(--text2)">Rhythmic, often in time with heartbeat</span></button>
+          </div>
+          <div id="narrowband-freq" style="display:none;">
+            <div class="slider-section">
+              <div class="slider-header"><span class="slider-name">Centre frequency</span><span class="slider-val" id="nb-freq-val">3,000 Hz</span></div>
+              <input type="range" min="500" max="10000" value="3000" step="250" id="nb-freq-slider" oninput="updateNBFreq()">
+            </div>
+          </div>
+          <div class="slider-section">
+            <div class="slider-header"><span class="slider-name">Loudness</span><span class="slider-val" id="noise-loud-val">4 / 10</span></div>
+            <input type="range" min="1" max="10" value="4" step="1" id="noise-loud-slider" oninput="updateNoiseLoud()">
+          </div>
         </div>
 
         <div class="btn-row">
-          <button class="btn-half" onclick="playTinnitusRef()" id="t-play-btn">▶ Play tone</button>
+          <button class="btn-half" onclick="playTinnitusRef()" id="t-play-btn">▶ Play</button>
           <button class="btn-half" onclick="stopTinnitus()">■ Stop</button>
         </div>
         <button class="btn-main" onclick="saveTinnitus()">Save snapshot</button>
@@ -542,188 +420,171 @@ canvas.chart-canvas { width: 100%; display: block; border-radius: 8px; }
 
       <div class="card">
         <div class="card-title">Snapshot history</div>
-        <div class="history-item">
-          <div>
-            <div class="history-label">6,000 Hz · Level 4</div>
-            <div class="history-sub">Stable — within 200 Hz for 4 weeks</div>
-          </div>
-          <div class="history-date">Today</div>
-        </div>
-        <div class="history-item">
-          <div><div class="history-label">5,900 Hz · Level 4</div></div>
-          <div class="history-date">1 week</div>
-        </div>
-        <div class="history-item">
-          <div><div class="history-label">6,100 Hz · Level 5</div></div>
-          <div class="history-date">2 weeks</div>
-        </div>
-        <div class="history-item">
-          <div><div class="history-label">6,000 Hz · Level 4</div></div>
-          <div class="history-date">3 weeks</div>
-        </div>
-        <div class="alert alert-info" style="margin-top:10px; margin-bottom:0">
-          <div class="alert-icon">📊</div>
-          <div>Tinnitus pitch is stable. No significant progression detected this month.</div>
-        </div>
+        <div class="history-item"><div><div class="history-label">6,000 Hz · Level 4 · Right ear</div><div class="history-sub">Tonal — stable within 200 Hz for 4 weeks</div></div><div class="history-date">Today</div></div>
+        <div class="history-item"><div><div class="history-label">5,900 Hz · Level 4 · Right ear</div></div><div class="history-date">1 week</div></div>
+        <div class="history-item"><div><div class="history-label">6,100 Hz · Level 5 · Right ear</div></div><div class="history-date">2 weeks</div></div>
+        <div class="history-item"><div><div class="history-label">6,000 Hz · Level 4 · Right ear</div></div><div class="history-date">3 weeks</div></div>
+        <div class="alert alert-info" style="margin-top:10px;margin-bottom:0"><div class="alert-icon">📊</div><div>Tinnitus pitch is stable. No significant progression detected this month.</div></div>
       </div>
     </div>
 
     <!-- OAE SCAN -->
     <div class="screen" id="screen-oae">
       <div class="section-head">Cochlear fitness (OAE)</div>
-
       <div class="card card-accent">
         <div class="card-title">DPOAE scan <span class="pill pill-teal" id="oae-pill">Ready</span></div>
         <div class="scan-anim">
-          <div class="scan-circle">
-            <div class="scan-ring" id="scan-ring"></div>
-            <div id="scan-icon" style="font-size:40px">🔬</div>
-          </div>
+          <div class="scan-circle"><div class="scan-ring" id="scan-ring"></div><div id="scan-icon" style="font-size:40px">🔬</div></div>
           <div class="scan-pct" id="scan-pct" style="display:none">0%</div>
           <div class="scan-msg" id="scan-msg">90-second scan using distortion product otoacoustic emissions</div>
         </div>
         <div class="progress-track" style="margin-bottom:12px"><div class="progress-fill" id="oae-progress"></div></div>
         <button class="btn-main" id="oae-btn" onclick="startOAE()">▶ Start cochlear scan</button>
       </div>
-
       <div id="oae-results" style="display:none">
         <div class="card">
           <div class="card-title">DP-gram results <span class="pill pill-teal">Informational</span></div>
-          <div style="position:relative; height:150px">
-            <canvas id="oaeChart" class="chart-canvas" role="img" aria-label="DP-gram OAE amplitude by frequency"></canvas>
-          </div>
+          <div style="position:relative;height:150px"><canvas id="oaeChart" class="chart-canvas"></canvas></div>
           <div class="snr-row" id="snr-chips"></div>
         </div>
-
         <div class="card">
           <div class="card-title">OHC function trend</div>
-          <div style="position:relative; height:110px">
-            <canvas id="oaeTrend" class="chart-canvas" role="img" aria-label="Outer hair cell function 8-week trend"></canvas>
-          </div>
+          <div style="position:relative;height:110px"><canvas id="oaeTrend" class="chart-canvas"></canvas></div>
         </div>
-
-        <div class="alert alert-info">
-          <div class="alert-icon">ℹ</div>
-          <div>Informational cochlear wellness data — not a diagnostic or screening tool. Like HRV for the ear.</div>
-        </div>
+        <div class="alert alert-info"><div class="alert-icon">ℹ</div><div>Informational cochlear wellness data — not a diagnostic or screening tool. Like HRV for the ear.</div></div>
       </div>
     </div>
 
-    <!-- DEVICE -->
+    <!-- DEVICE (UPDATED: calibration + report) -->
     <div class="screen" id="screen-device">
       <div class="section-head">My device</div>
 
+      <!-- CALIBRATION CARD (NEW) -->
+      <div class="card card-accent">
+        <div class="card-title">Earpiece calibration <span class="pill pill-amber" id="cal-pill">Required</span></div>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.5">Run a seal check before each session to ensure accurate measurements across all tests.</p>
+
+        <div id="cal-steps">
+          <div class="cal-step">
+            <div class="cal-num done" id="cal-num-0">✓</div>
+            <div class="cal-body"><div class="cal-title">Insert earpiece</div><div class="cal-desc">RIC with occluding dome seated snugly — dome should create a complete seal.</div></div>
+          </div>
+          <div class="cal-step">
+            <div class="cal-num" id="cal-num-1">2</div>
+            <div class="cal-body"><div class="cal-title">Check the seal</div><div class="cal-desc">Gently tug the wire. Good seal = secure with slight resistance.</div></div>
+          </div>
+          <div class="cal-step">
+            <div class="cal-num" id="cal-num-2">3</div>
+            <div class="cal-body">
+              <div class="cal-title">Run seal check</div>
+              <div class="cal-desc">We'll play a 1 kHz probe tone and measure canal leakage. Stay still and quiet.</div>
+              <div id="cal-progress-wrap" style="display:none;margin-top:8px;">
+                <div class="progress-track"><div class="progress-fill" id="cal-bar"></div></div>
+                <p style="font-size:11px;color:#0F6E56;margin-top:4px;" id="cal-msg">Measuring seal…</p>
+              </div>
+            </div>
+          </div>
+          <div class="cal-step" id="cal-step-3" style="display:none;">
+            <div class="cal-num done" id="cal-num-3">✓</div>
+            <div class="cal-body"><div class="cal-title" style="color:#0F6E56">Calibration complete</div><div class="cal-desc">Seal confirmed · ±1.2 dB SPL · All tests ready.</div></div>
+          </div>
+        </div>
+
+        <div id="cal-action">
+          <button class="btn-main" id="cal-btn" onclick="runCalibration()">▶ Start seal check</button>
+        </div>
+      </div>
+
+      <!-- REPORT & SHARING CARD (NEW) -->
+      <div class="card">
+        <div class="card-title">Report & sharing</div>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:12px;">Select which measurements to include:</p>
+        <div id="report-items">
+          <div class="report-item" onclick="toggleReport('audiogram')"><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:18px">👂</span><div><div class="history-label">Audiogram</div><div class="history-sub">Hearing thresholds — both ears</div></div></div><div class="report-check on" id="rcheck-audiogram">✓</div></div>
+          <div class="report-item" onclick="toggleReport('dosimetry')"><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:18px">🔊</span><div><div class="history-label">Noise dosimetry</div><div class="history-sub">Daily dose & exposure chart</div></div></div><div class="report-check on" id="rcheck-dosimetry">✓</div></div>
+          <div class="report-item" onclick="toggleReport('tinnitus')"><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:18px">〰️</span><div><div class="history-label">Tinnitus profile</div><div class="history-sub">Pitch match & history</div></div></div><div class="report-check on" id="rcheck-tinnitus">✓</div></div>
+          <div class="report-item" onclick="toggleReport('oae')"><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:18px">🔬</span><div><div class="history-label">OAE / cochlear scan</div><div class="history-sub">DP-gram & SNR results</div></div></div><div class="report-check on" id="rcheck-oae">✓</div></div>
+        </div>
+        <div style="display:flex;gap:8px;margin:10px 0 16px;">
+          <button class="btn-outline" style="margin-top:0;font-size:12px;padding:8px;" onclick="selectAllReport(true)">Select all</button>
+          <button class="btn-outline" style="margin-top:0;font-size:12px;padding:8px;" onclick="selectAllReport(false)">Clear all</button>
+        </div>
+        <div class="share-row" onclick="showToast('Opening Mail with report…')"><div class="share-icon">✉️</div><div><div class="share-label">Email report</div><div class="share-sub">Send to your clinician or yourself</div></div></div>
+        <div class="share-row" onclick="showToast('Generating PDF…')"><div class="share-icon">📄</div><div><div class="share-label">Download PDF</div><div class="share-sub">Save formatted report to your device</div></div></div>
+        <div class="share-row" onclick="showToast('Shareable link copied!')"><div class="share-icon">🔗</div><div><div class="share-label">Copy secure link</div><div class="share-sub">Share with a provider or caregiver</div></div></div>
+      </div>
+
       <div class="card">
         <div class="card-title">Connected hardware</div>
-        <div class="device-row">
-          <div class="device-icon">🎧</div>
-          <div class="device-info">
-            <div class="device-name">OtoLabs MFi Earbud</div>
-            <div class="device-detail">MFi Certified · RIC form · Right ear</div>
-          </div>
-          <div class="badge-connected">Connected</div>
-        </div>
-        <div class="device-row">
-          <div class="device-icon" style="background:rgba(245,166,35,0.1)">🔋</div>
-          <div class="device-info">
-            <div class="device-name">Battery</div>
-            <div class="device-detail">~6h remaining</div>
-          </div>
-          <span style="font-family:'DM Mono',monospace; font-size:16px; font-weight:600; color:var(--teal)">82%</span>
-        </div>
-        <div class="device-row">
-          <div class="device-icon" style="background:rgba(31,207,150,0.08)">⚙️</div>
-          <div class="device-info">
-            <div class="device-name">Firmware v0.9.2</div>
-            <div class="device-detail">Up to date</div>
-          </div>
-          <span class="pill pill-teal">Latest</span>
-        </div>
-        <div class="device-row">
-          <div class="device-icon" style="background:rgba(31,207,150,0.08)">📐</div>
-          <div class="device-info">
-            <div class="device-name">Calibration</div>
-            <div class="device-detail">May 18, 2026 · ±1.2 dB SPL</div>
-          </div>
-          <span class="pill pill-teal">OK</span>
-        </div>
+        <div class="device-row"><div class="device-icon">🎧</div><div class="device-info"><div class="device-name">OtoLabs MFi Earbud</div><div class="device-detail">MFi Certified · RIC form · Right ear</div></div><div class="badge-connected">Connected</div></div>
+        <div class="device-row"><div class="device-icon" style="background:rgba(245,166,35,0.1)">🔋</div><div class="device-info"><div class="device-name">Battery</div><div class="device-detail">~6h remaining</div></div><span style="font-family:'DM Mono',monospace;font-size:16px;font-weight:600;color:var(--teal)">82%</span></div>
+        <div class="device-row"><div class="device-icon" style="background:rgba(31,207,150,0.08)">⚙️</div><div class="device-info"><div class="device-name">Firmware v0.9.2</div><div class="device-detail">Up to date</div></div><span class="pill pill-teal">Latest</span></div>
       </div>
 
       <div class="card">
         <div class="card-title">Dome configuration</div>
-        <p style="font-size:13px; color:var(--text2); margin-bottom:0">Switch domes depending on your task. Swap physically, then confirm here.</p>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:0">Switch domes depending on your task. Swap physically, then confirm here.</p>
         <div class="dome-row">
-          <div class="dome-card active" id="dome-open" onclick="selectDome('open')">
-            <div style="font-size:24px; margin-bottom:6px">○</div>
-            <div class="dome-name">Open dome</div>
-            <div class="dome-sub">Daily wear & audio streaming</div>
-            <div class="dome-indicator teal">● Active</div>
-          </div>
-          <div class="dome-card" id="dome-measure" onclick="selectDome('measure')">
-            <div style="font-size:24px; margin-bottom:6px">◉</div>
-            <div class="dome-name">Measurement dome</div>
-            <div class="dome-sub">OAE scans & audiogram</div>
-            <div class="dome-indicator" style="color:var(--text3)">○ Inactive</div>
-          </div>
+          <div class="dome-card active" id="dome-open" onclick="selectDome('open')"><div style="font-size:24px;margin-bottom:6px">○</div><div class="dome-name">Open dome</div><div class="dome-sub">Daily wear & audio streaming</div><div class="dome-indicator teal">● Active</div></div>
+          <div class="dome-card" id="dome-measure" onclick="selectDome('measure')"><div style="font-size:24px;margin-bottom:6px">◉</div><div class="dome-name">Measurement dome</div><div class="dome-sub">OAE scans & audiogram</div><div class="dome-indicator" style="color:var(--text3)">○ Inactive</div></div>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Audio routing</div>
-        <p style="font-size:13px; color:var(--text2); margin-bottom:10px; line-height:1.5">Your MFi device is paired via iPhone Accessibility settings. All test tones route through it automatically.</p>
-        <button class="btn-outline" onclick="showToast('Opening Settings → Accessibility → Hearing Devices…')">Open iPhone Accessibility settings ↗</button>
       </div>
     </div>
 
-  </div>
+  </div><!-- /content -->
 
   <nav class="bottom-nav">
-    <button class="nav-item active" onclick="showScreen('home',this)">
-      <div class="nav-icon">🏠</div><span>Home</span>
-    </button>
-    <button class="nav-item" onclick="showScreen('noise',this)">
-      <div class="nav-icon">🔊</div><span>Noise</span>
-    </button>
-    <button class="nav-item" onclick="showScreen('hearing',this)">
-      <div class="nav-icon">👂</div><span>Hearing</span>
-    </button>
-    <button class="nav-item" onclick="showScreen('tinnitus',this)">
-      <div class="nav-icon">〰️</div><span>Tinnitus</span>
-    </button>
-    <button class="nav-item" onclick="showScreen('oae',this)">
-      <div class="nav-icon">🔬</div><span>OAE</span>
-    </button>
-    <button class="nav-item" onclick="showScreen('device',this)">
-      <div class="nav-icon">🎧</div><span>Device</span>
-    </button>
+    <button class="nav-item active" onclick="showScreen('home',this)"><div class="nav-icon">🏠</div><span>Home</span></button>
+    <button class="nav-item" onclick="showScreen('noise',this)"><div class="nav-icon">🔊</div><span>Noise</span></button>
+    <button class="nav-item" onclick="showScreen('hearing',this)"><div class="nav-icon">👂</div><span>Hearing</span></button>
+    <button class="nav-item" onclick="showScreen('tinnitus',this)"><div class="nav-icon">〰️</div><span>Tinnitus</span></button>
+    <button class="nav-item" onclick="showScreen('oae',this)"><div class="nav-icon">🔬</div><span>OAE</span></button>
+    <button class="nav-item" onclick="showScreen('device',this)"><div class="nav-icon">🎧</div><span>Device</span></button>
   </nav>
+</div>
+
+<!-- HARRY CHAT OVERLAY -->
+<div class="chat-overlay" id="chat-overlay" onclick="closeHarryIfBg(event)">
+  <div class="chat-sheet">
+    <div class="chat-header">
+      <span style="font-size:26px;animation:hBounce 2s ease-in-out infinite;display:inline-block">👂</span>
+      <div>
+        <div style="font-size:14px;font-weight:600;color:#0F6E56">Harry · Cochlear Guide</div>
+        <div style="font-size:11px;color:var(--text2)">Powered by AI · Your personal hearing health advisor</div>
+      </div>
+      <button onclick="closeHarry()" style="margin-left:auto;background:none;border:none;font-size:22px;cursor:pointer;color:var(--text3)">×</button>
+    </div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chat-input" placeholder="Ask Harry anything…" onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="chat-send" onclick="sendChat()">Send</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-// ── NAVIGATION ──
+// ── NAV ──
 function showScreen(name, el) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
   document.getElementById('screen-' + name).classList.add('active');
   if (el) el.classList.add('active');
   if (name === 'home') { initTrend(); initDoseChart(); }
-  if (name === 'noise') { initDoseChart(); }
-  if (name === 'hearing') { setTimeout(drawAudiogram, 80); }
-  if (name === 'oae') { initOAETrend(); }
+  if (name === 'noise') initDoseChart();
+  if (name === 'hearing') setTimeout(drawAudiogram, 80);
+  if (name === 'oae') initOAETrend();
 }
 
-// ── TOAST ──
 function showToast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
+  t.textContent = msg; t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2500);
 }
 
-// ── AUDIO CONTEXT ──
+// ── AUDIO ──
 let audioCtx = null;
 function getCtx() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -732,755 +593,592 @@ function getCtx() {
 }
 
 // ── NOISE DOSIMETRY ──
-let micStream = null, analyser = null, micActive = false, rafId = null;
-let doseAccum = 0, lastDbTime = Date.now();
-
+let micStream=null,analyser=null,micActive=false,rafId=null,doseAccum=0,lastDbTime=Date.now();
 async function toggleMic() {
   const btn = document.getElementById('mic-btn');
   if (micActive) {
-    micActive = false;
-    if (micStream) micStream.getTracks().forEach(t => t.stop());
+    micActive=false; if(micStream) micStream.getTracks().forEach(t=>t.stop());
     cancelAnimationFrame(rafId);
-    btn.textContent = '▶ Start monitoring';
-    document.getElementById('db-display').innerHTML = '—<span class="db-unit"> dB</span>';
-    document.getElementById('db-bar').style.width = '0%';
-    document.getElementById('db-desc').textContent = 'Tap above to begin measuring';
-    document.getElementById('noise-pill').textContent = 'Ready';
-    document.getElementById('noise-pill').className = 'pill pill-teal';
+    btn.textContent='▶ Start monitoring';
+    document.getElementById('db-display').innerHTML='—<span class="db-unit"> dB</span>';
+    document.getElementById('db-bar').style.width='0%';
+    document.getElementById('db-desc').textContent='Tap above to begin measuring';
+    document.getElementById('noise-pill').textContent='Ready'; document.getElementById('noise-pill').className='pill pill-teal';
     return;
   }
   try {
-    micStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-    const ctx = getCtx();
-    const src = ctx.createMediaStreamSource(micStream);
-    analyser = ctx.createAnalyser();
-    analyser.fftSize = 1024;
-    src.connect(analyser);
-    micActive = true;
-    btn.textContent = '■ Stop monitoring';
-    meterLoop();
-  } catch(e) {
-    showToast('Microphone access denied');
-    document.getElementById('db-desc').textContent = 'Please allow microphone access in Safari Settings';
-  }
+    micStream = await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+    const ctx=getCtx(), src=ctx.createMediaStreamSource(micStream);
+    analyser=ctx.createAnalyser(); analyser.fftSize=1024; src.connect(analyser);
+    micActive=true; btn.textContent='■ Stop monitoring'; meterLoop();
+  } catch(e) { showToast('Microphone access denied'); }
 }
-
 function meterLoop() {
-  if (!micActive) return;
-  const data = new Float32Array(analyser.fftSize);
+  if(!micActive) return;
+  const data=new Float32Array(analyser.fftSize);
   analyser.getFloatTimeDomainData(data);
-  let sum = 0;
-  for (let i = 0; i < data.length; i++) sum += data[i] * data[i];
-  const rms = Math.sqrt(sum / data.length);
-  const db = Math.max(30, Math.min(104, 20 * Math.log10(rms + 1e-6) + 94));
-  const dbRounded = Math.round(db);
-
-  const disp = document.getElementById('db-display');
-  disp.innerHTML = dbRounded + '<span class="db-unit"> dB</span>';
-  disp.style.color = db >= 85 ? '#C0392B' : db >= 70 ? '#B45A00' : '#1D9E75';
-
-  const pct = Math.max(0, Math.min(100, (db - 30) / 74 * 100));
-  const bar = document.getElementById('db-bar');
-  bar.style.width = pct + '%';
-  bar.style.background = db >= 85 ? 'var(--red)' : db >= 70 ? 'var(--amber)' : 'var(--teal)';
-
-  const pill = document.getElementById('noise-pill');
-  const desc = document.getElementById('db-desc');
-  if (db >= 85) {
-    desc.textContent = '⚠ Hazardous — reduce exposure immediately';
-    pill.textContent = 'Hazardous'; pill.className = 'pill pill-red';
-  } else if (db >= 70) {
-    desc.textContent = 'Moderate noise — dose accumulating';
-    pill.textContent = 'Moderate'; pill.className = 'pill pill-amber';
-  } else {
-    desc.textContent = 'Safe listening level';
-    pill.textContent = 'Safe'; pill.className = 'pill pill-teal';
-  }
-
-  // update dashboard live db
-  const dashDb = document.getElementById('dash-db');
-  if (dashDb) dashDb.textContent = dbRounded + ' dB';
-
-  // accumulate dose (simplified)
-  const now = Date.now();
-  const elapsed = (now - lastDbTime) / 3600000;
-  if (db >= 85) {
-    const doses = { 85: 8, 88: 4, 91: 2, 94: 1, 97: 0.5, 100: 0.25 };
-    let base = 8;
-    for (const [threshold, hours] of Object.entries(doses)) {
-      if (db >= Number(threshold)) base = hours;
-    }
-    doseAccum += (elapsed / base) * 100;
-    const pctDose = Math.min(99, Math.round(34 + doseAccum));
-    document.getElementById('daily-dose').textContent = pctDose + '%';
-    document.getElementById('dash-dose').textContent = pctDose + '%';
-  }
-  lastDbTime = now;
-
-  rafId = requestAnimationFrame(meterLoop);
+  let sum=0; for(let i=0;i<data.length;i++) sum+=data[i]*data[i];
+  const rms=Math.sqrt(sum/data.length);
+  const db=Math.max(30,Math.min(104,20*Math.log10(rms+1e-6)+94));
+  const dbR=Math.round(db);
+  const disp=document.getElementById('db-display');
+  disp.innerHTML=dbR+'<span class="db-unit"> dB</span>';
+  disp.style.color=db>=85?'#C0392B':db>=70?'#B45A00':'#1D9E75';
+  const pct=Math.max(0,Math.min(100,(db-30)/74*100));
+  const bar=document.getElementById('db-bar');
+  bar.style.width=pct+'%'; bar.style.background=db>=85?'var(--red)':db>=70?'var(--amber)':'var(--teal)';
+  const pill=document.getElementById('noise-pill'), desc=document.getElementById('db-desc');
+  if(db>=85){desc.textContent='⚠ Hazardous — reduce exposure immediately';pill.textContent='Hazardous';pill.className='pill pill-red';}
+  else if(db>=70){desc.textContent='Moderate noise — dose accumulating';pill.textContent='Moderate';pill.className='pill pill-amber';}
+  else{desc.textContent='Safe listening level';pill.textContent='Safe';pill.className='pill pill-teal';}
+  const dd=document.getElementById('dash-db'); if(dd) dd.textContent=dbR+' dB';
+  const now=Date.now(), elapsed=(now-lastDbTime)/3600000;
+  if(db>=85){const doses={85:8,88:4,91:2,94:1,97:.5,100:.25};let base=8;for(const[t,h] of Object.entries(doses)){if(db>=Number(t))base=h;}doseAccum+=(elapsed/base)*100;const pd=Math.min(99,Math.round(34+doseAccum));document.getElementById('daily-dose').textContent=pd+'%';document.getElementById('dash-dose').textContent=pd+'%';}
+  lastDbTime=now; rafId=requestAnimationFrame(meterLoop);
 }
 
-// ── AUDIOGRAM — Modified Hughson-Westlake, L/R ear ──────────────────────────
-const freqs = [250, 500, 1000, 2000, 3000, 4000, 6000, 8000];
-const normDB = {250:10,500:10,1000:5,2000:10,3000:15,4000:20,6000:30,8000:20};
-
-// Separate threshold stores per ear
-let audiogramData = { R: {}, L: {} };
-let activeEar = 'R';           // 'R' | 'L'
-let searchState = null;
-let activeFreqBtn = null;
-let toneOsc = null;
-
-const EAR_COLOR = { R: '#e53e3e', L: '#3b82f6' };
-const EAR_LABEL = { R: 'RIGHT EAR', L: 'LEFT EAR' };
-
-/*  dB HL -> gain (exponential approximation)
-    0 dB HL  ≈ 0.001,  20 ≈ 0.004,  40 ≈ 0.016,  60 ≈ 0.063,  80 ≈ 0.25    */
-function dBHLtoGain(dBHL) {
-  return Math.min(0.5, 0.001 * Math.pow(10, dBHL / 40));
+// ── AUDIOGRAM ──
+const freqs=[250,500,1000,2000,3000,4000,6000,8000];
+let audiogramData={R:{},L:{}}, activeEar='R', searchState=null, activeFreqBtn=null, toneOsc=null;
+const EAR_COLOR={R:'#e53e3e',L:'#3b82f6'}, EAR_LABEL={R:'RIGHT EAR',L:'LEFT EAR'};
+function dBHLtoGain(dBHL){return Math.min(0.5,0.001*Math.pow(10,dBHL/40));}
+function selectEar(ear){
+  if(searchState){showToast('Finish current test before switching ears');return;}
+  activeEar=ear;
+  const rBtn=document.getElementById('ear-btn-R'),lBtn=document.getElementById('ear-btn-L');
+  if(ear==='R'){rBtn.style.background='#e53e3e';rBtn.style.color='#fff';lBtn.style.background='var(--card)';lBtn.style.color='var(--text3)';}
+  else{lBtn.style.background='#3b82f6';lBtn.style.color='#fff';rBtn.style.background='var(--card)';rBtn.style.color='var(--text3)';}
+  document.getElementById('ear-indicator-label').textContent=EAR_LABEL[ear];
+  document.getElementById('ear-indicator-label').style.color=EAR_COLOR[ear];
+  refreshFreqButtons(); drawAudiogram(); showToast(ear==='R'?'Right ear selected':'Left ear selected');
 }
-
-// ── EAR SELECTION ──
-function selectEar(ear) {
-  if (searchState) {
-    showToast('Finish current test before switching ears');
-    return;
-  }
-  activeEar = ear;
-
-  const rBtn = document.getElementById('ear-btn-R');
-  const lBtn = document.getElementById('ear-btn-L');
-  if (ear === 'R') {
-    rBtn.style.background = '#e53e3e'; rBtn.style.color = '#fff';
-    lBtn.style.background = 'var(--card)'; lBtn.style.color = 'var(--text3)';
-  } else {
-    lBtn.style.background = '#3b82f6'; lBtn.style.color = '#fff';
-    rBtn.style.background = 'var(--card)'; rBtn.style.color = 'var(--text3)';
-  }
-  document.getElementById('ear-indicator-label').textContent = EAR_LABEL[ear];
-  document.getElementById('ear-indicator-label').style.color = EAR_COLOR[ear];
-
-  // Refresh freq buttons to show current ear's confirmed thresholds
-  refreshFreqButtons();
-  drawAudiogram();
-  showToast(ear === 'R' ? 'Right ear selected' : 'Left ear selected');
-}
-
-function refreshFreqButtons() {
-  const earData = audiogramData[activeEar];
-  document.querySelectorAll('.freq-btn').forEach((btn, i) => {
-    const freq = freqs[i];
-    btn.classList.remove('heard', 'missed', 'playing');
-    const sub = btn.querySelector('.freq-hz');
-    const span = btn.querySelector('span:first-child');
-    if (span) span.textContent = freq >= 1000 ? (freq/1000)+'k' : freq;
-    if (sub) sub.textContent = 'Hz';
-    if (earData[freq] !== undefined) {
-      const db = earData[freq];
-      btn.classList.add(db <= 25 ? 'heard' : 'missed');
-      if (sub) sub.textContent = db + ' dBHL';
-      // Tint border to ear color
-      btn.style.borderColor = EAR_COLOR[activeEar];
-    } else {
-      btn.style.borderColor = '';
-    }
+function refreshFreqButtons(){
+  const earData=audiogramData[activeEar];
+  document.querySelectorAll('.freq-btn').forEach((btn,i)=>{
+    const freq=freqs[i]; btn.classList.remove('heard','missed','playing'); btn.style.borderColor='';
+    const sub=btn.querySelector('.freq-hz'),span=btn.querySelector('span:first-child');
+    if(span) span.textContent=freq>=1000?(freq/1000)+'k':freq;
+    if(sub) sub.textContent='Hz';
+    if(earData[freq]!==undefined){const db=earData[freq];btn.classList.add(db<=25?'heard':'missed');if(sub)sub.textContent=db+' dBHL';btn.style.borderColor=EAR_COLOR[activeEar];}
   });
 }
-
-// ── AUDIOGRAM CANVAS ──
-function drawAudiogram() {
-  const canvas = document.getElementById('audiogramCanvas');
-  if (!canvas) return;
-  const ctx2 = canvas.getContext('2d');
-  const dpr = window.devicePixelRatio || 1;
-  const W = canvas.offsetWidth, H = 180;
-  canvas.width = W * dpr; canvas.height = H * dpr;
-  ctx2.scale(dpr, dpr);
-
-  const padL = 38, padR = 10, padT = 14, padB = 20;
-  const cW = W - padL - padR, cH = H - padT - padB;
-  ctx2.clearRect(0, 0, W, H);
-
-  const minDB = -10, maxDB = 90;
-  const dbLines = [0, 10, 20, 25, 30, 40, 50, 60, 70, 80];
-
-  ctx2.font = '9px DM Mono, monospace';
-  ctx2.textAlign = 'right';
-  dbLines.forEach(db => {
-    const y = padT + ((db - minDB) / (maxDB - minDB)) * cH;
-    ctx2.strokeStyle = db === 0 ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.06)';
-    ctx2.lineWidth = db === 0 ? 1 : 0.5;
-    ctx2.beginPath(); ctx2.moveTo(padL, y); ctx2.lineTo(padL + cW, y); ctx2.stroke();
-    if (db % 10 === 0) {
-      ctx2.fillStyle = 'rgba(26,35,64,0.4)';
-      ctx2.fillText(db, padL - 3, y + 3);
-    }
+function drawAudiogram(){
+  const canvas=document.getElementById('audiogramCanvas'); if(!canvas) return;
+  const ctx2=canvas.getContext('2d'),dpr=window.devicePixelRatio||1,W=canvas.offsetWidth,H=180;
+  canvas.width=W*dpr; canvas.height=H*dpr; ctx2.scale(dpr,dpr);
+  const padL=38,padR=10,padT=14,padB=20,cW=W-padL-padR,cH=H-padT-padB;
+  ctx2.clearRect(0,0,W,H);
+  const minDB=-10,maxDB=90,dbLines=[0,10,20,25,30,40,50,60,70,80];
+  ctx2.font='9px DM Mono,monospace'; ctx2.textAlign='right';
+  dbLines.forEach(db=>{
+    const y=padT+((db-minDB)/(maxDB-minDB))*cH;
+    ctx2.strokeStyle=db===0?'rgba(255,255,255,0.18)':'rgba(255,255,255,0.06)'; ctx2.lineWidth=db===0?1:0.5;
+    ctx2.beginPath();ctx2.moveTo(padL,y);ctx2.lineTo(padL+cW,y);ctx2.stroke();
+    if(db%10===0){ctx2.fillStyle='rgba(26,35,64,0.4)';ctx2.fillText(db,padL-3,y+3);}
   });
-
-  // Shade normal hearing zone (0–25 dB HL)
-  const y0 = padT + ((0 - minDB) / (maxDB - minDB)) * cH;
-  const y25 = padT + ((25 - minDB) / (maxDB - minDB)) * cH;
-  ctx2.fillStyle = 'rgba(29,158,117,0.05)';
-  ctx2.fillRect(padL, y0, cW, y25 - y0);
-
-  const freqXmap = {};
-  freqs.forEach((f, i) => {
-    const x = padL + (i / (freqs.length - 1)) * cW;
-    freqXmap[f] = x;
-    ctx2.strokeStyle = 'rgba(0,0,0,0.04)';
-    ctx2.lineWidth = 0.5;
-    ctx2.beginPath(); ctx2.moveTo(x, padT); ctx2.lineTo(x, padT + cH); ctx2.stroke();
-    ctx2.fillStyle = 'rgba(26,35,64,0.35)';
-    ctx2.textAlign = 'center';
-    const lbl = f >= 1000 ? (f/1000)+'k' : f;
-    ctx2.fillText(lbl, x, padT + cH + 13);
+  const y0=padT+((0-minDB)/(maxDB-minDB))*cH,y25=padT+((25-minDB)/(maxDB-minDB))*cH;
+  ctx2.fillStyle='rgba(29,158,117,0.05)';ctx2.fillRect(padL,y0,cW,y25-y0);
+  const freqXmap={};
+  freqs.forEach((f,i)=>{
+    const x=padL+(i/(freqs.length-1))*cW; freqXmap[f]=x;
+    ctx2.strokeStyle='rgba(0,0,0,0.04)';ctx2.lineWidth=0.5;ctx2.beginPath();ctx2.moveTo(x,padT);ctx2.lineTo(x,padT+cH);ctx2.stroke();
+    ctx2.fillStyle='rgba(26,35,64,0.35)';ctx2.textAlign='center';
+    ctx2.fillText(f>=1000?(f/1000)+'k':f,x,padT+cH+13);
   });
-
-  // Normal boundary dashed line
-  ctx2.strokeStyle = 'rgba(29,158,117,0.3)';
-  ctx2.setLineDash([4,4]); ctx2.lineWidth = 1;
-  ctx2.beginPath();
-  freqs.forEach((f, i) => {
-    const x = freqXmap[f];
-    const y = padT + ((25 - minDB) / (maxDB - minDB)) * cH;
-    i === 0 ? ctx2.moveTo(x, y) : ctx2.lineTo(x, y);
-  });
-  ctx2.stroke(); ctx2.setLineDash([]);
-
-  // Ghost marker for active search
-  if (searchState && freqXmap[searchState.freq]) {
-    const x = freqXmap[searchState.freq];
-    const y = padT + ((Math.max(0, searchState.currentDB) - minDB) / (maxDB - minDB)) * cH;
-    ctx2.strokeStyle = EAR_COLOR[activeEar] + '88';
-    ctx2.lineWidth = 1.5; ctx2.setLineDash([2,3]);
-    ctx2.beginPath(); ctx2.arc(x, y, 7, 0, Math.PI*2); ctx2.stroke();
-    ctx2.setLineDash([]);
+  ctx2.strokeStyle='rgba(29,158,117,0.3)';ctx2.setLineDash([4,4]);ctx2.lineWidth=1;ctx2.beginPath();
+  freqs.forEach((f,i)=>{const x=freqXmap[f],y=padT+((25-minDB)/(maxDB-minDB))*cH;i===0?ctx2.moveTo(x,y):ctx2.lineTo(x,y);});
+  ctx2.stroke();ctx2.setLineDash([]);
+  if(searchState&&freqXmap[searchState.freq]){
+    const x=freqXmap[searchState.freq],y=padT+((Math.max(0,searchState.currentDB)-minDB)/(maxDB-minDB))*cH;
+    ctx2.strokeStyle=EAR_COLOR[activeEar]+'88';ctx2.lineWidth=1.5;ctx2.setLineDash([2,3]);
+    ctx2.beginPath();ctx2.arc(x,y,7,0,Math.PI*2);ctx2.stroke();ctx2.setLineDash([]);
   }
-
-  // Draw both ears' confirmed data
-  ['R', 'L'].forEach(ear => {
-    const earData = audiogramData[ear];
-    const col = EAR_COLOR[ear];
-    const measured = Object.keys(earData).map(Number).sort((a,b)=>a-b);
-    if (measured.length === 0) return;
-
-    // Connect-the-dots line
-    if (measured.length > 1) {
-      ctx2.strokeStyle = col; ctx2.lineWidth = 1.5; ctx2.setLineDash([]);
-      ctx2.beginPath();
-      measured.forEach((f, i) => {
-        if (!freqXmap[f]) return;
-        const x = freqXmap[f];
-        const y = padT + ((earData[f] - minDB) / (maxDB - minDB)) * cH;
-        i === 0 ? ctx2.moveTo(x, y) : ctx2.lineTo(x, y);
-      });
-      ctx2.stroke();
-    }
-
-    // Symbols: O (circle) = Right, X (cross) = Left  — standard audiogram convention
-    measured.forEach(f => {
-      if (!freqXmap[f]) return;
-      const x = freqXmap[f];
-      const y = padT + ((earData[f] - minDB) / (maxDB - minDB)) * cH;
-      ctx2.strokeStyle = col; ctx2.lineWidth = 2.5; ctx2.setLineDash([]);
-      if (ear === 'R') {
-        // Open circle
-        ctx2.beginPath(); ctx2.arc(x, y, 6, 0, Math.PI*2); ctx2.stroke();
-      } else {
-        // X cross
-        const s = 5.5;
-        ctx2.beginPath(); ctx2.moveTo(x-s, y-s); ctx2.lineTo(x+s, y+s); ctx2.stroke();
-        ctx2.beginPath(); ctx2.moveTo(x+s, y-s); ctx2.lineTo(x-s, y+s); ctx2.stroke();
-      }
+  ['R','L'].forEach(ear=>{
+    const earData=audiogramData[ear],col=EAR_COLOR[ear];
+    const measured=Object.keys(earData).map(Number).sort((a,b)=>a-b);
+    if(!measured.length) return;
+    if(measured.length>1){ctx2.strokeStyle=col;ctx2.lineWidth=1.5;ctx2.setLineDash([]);ctx2.beginPath();measured.forEach((f,i)=>{if(!freqXmap[f])return;const x=freqXmap[f],y=padT+((earData[f]-minDB)/(maxDB-minDB))*cH;i===0?ctx2.moveTo(x,y):ctx2.lineTo(x,y);});ctx2.stroke();}
+    measured.forEach(f=>{
+      if(!freqXmap[f]) return;
+      const x=freqXmap[f],y=padT+((earData[f]-minDB)/(maxDB-minDB))*cH;
+      ctx2.strokeStyle=col;ctx2.lineWidth=2.5;ctx2.setLineDash([]);
+      if(ear==='R'){ctx2.beginPath();ctx2.arc(x,y,6,0,Math.PI*2);ctx2.stroke();}
+      else{const s=5.5;ctx2.beginPath();ctx2.moveTo(x-s,y-s);ctx2.lineTo(x+s,y+s);ctx2.stroke();ctx2.beginPath();ctx2.moveTo(x+s,y-s);ctx2.lineTo(x-s,y+s);ctx2.stroke();}
     });
   });
 }
-
-// ── THRESHOLD SEARCH ──
-function startThresholdSearch(freq, btn) {
-  if (toneOsc) { try { toneOsc.stop(); } catch(e){} toneOsc = null; }
-
-  const earData = audiogramData[activeEar];
-  if (earData[freq] !== undefined) {
-    const fStr = freq >= 1000 ? freq/1000+'k' : freq;
-    if (!confirm('Re-test ' + fStr + ' Hz (' + EAR_LABEL[activeEar] + ')?')) return;
-    delete earData[freq];
-    btn.classList.remove('heard', 'missed');
-    btn.style.borderColor = '';
-  }
-
-  if (activeFreqBtn && activeFreqBtn !== btn) activeFreqBtn.classList.remove('playing');
-  activeFreqBtn = btn;
-  btn.classList.add('playing');
-
-  // Modified Hughson-Westlake:
-  // Descend 10 dB on each heard response
-  // Ascend 5 dB on each missed response
-  // Threshold = level heard on 2 ascending presentations (2-for-2 or 2-for-3)
-  searchState = {
-    freq,
-    ear: activeEar,
-    currentDB: 40,       // start at 40 dB HL
-    history: [],
-    // Track ascending runs separately
-    lastDirection: null, // null | 'up' | 'down'
-    // For the 2-ascending criterion we track heard responses at each level
-    levelResponses: {},  // db -> { heard: N, total: N }
-    confirmed: false
-  };
-
-  document.getElementById('ear-indicator-label').textContent = EAR_LABEL[activeEar];
-  document.getElementById('ear-indicator-label').style.color = EAR_COLOR[activeEar];
-  updateLevelUI();
-  enableResponseBtns(true);
-  playCurrentTone();
+function startThresholdSearch(freq,btn){
+  if(toneOsc){try{toneOsc.stop();}catch(e){}toneOsc=null;}
+  const earData=audiogramData[activeEar];
+  if(earData[freq]!==undefined){const fStr=freq>=1000?freq/1000+'k':freq;if(!confirm('Re-test '+fStr+' Hz ('+EAR_LABEL[activeEar]+')?'))return;delete earData[freq];btn.classList.remove('heard','missed');btn.style.borderColor='';}
+  if(activeFreqBtn&&activeFreqBtn!==btn) activeFreqBtn.classList.remove('playing');
+  activeFreqBtn=btn; btn.classList.add('playing');
+  searchState={freq,ear:activeEar,currentDB:40,history:[],lastDirection:null,levelResponses:{},confirmed:false};
+  document.getElementById('ear-indicator-label').textContent=EAR_LABEL[activeEar];
+  document.getElementById('ear-indicator-label').style.color=EAR_COLOR[activeEar];
+  updateLevelUI(); enableResponseBtns(true); playCurrentTone();
 }
-
-function updateLevelUI() {
-  if (!searchState) return;
-  const { freq, currentDB, ear } = searchState;
-  const fStr = freq >= 1000 ? (freq/1000)+'k Hz' : freq+' Hz';
-  const col = EAR_COLOR[ear];
-
-  document.getElementById('level-indicator').style.display = 'block';
-  document.getElementById('search-freq-label').textContent = fStr;
-
-  const dbVal = Math.max(0, currentDB);
-  document.getElementById('current-db-display').textContent = dbVal;
-  document.getElementById('current-db-display').style.color = col;
-
-  const barPct = Math.max(0, Math.min(100, dbVal / 80 * 100));
-  const bar = document.getElementById('level-bar');
-  bar.style.width = barPct + '%';
-  bar.style.background = col;
-
-  // Bracket dots
-  const dots = document.getElementById('bracket-dots');
-  dots.innerHTML = searchState.history.slice(-14).map(h =>
-    `<span title="${h.db} dB" style="width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-      font-size:10px;font-weight:700;
-      background:${h.heard ? col+'22' : 'rgba(200,50,50,0.12)'};
-      color:${h.heard ? col : '#e05'};
-      border:1px solid ${h.heard ? col+'66' : 'rgba(200,50,50,0.35)'};
-      ">${h.heard ? '✓' : '✗'}</span>`
-  ).join('');
-
-  // Prompt
-  document.getElementById('audio-prompt').textContent =
-    '(' + (ear === 'R' ? 'R' : 'L') + ') ' + fStr + ' at ' + dbVal + ' dB HL — did you hear it?';
-
-  document.getElementById('replay-row').style.display = 'block';
+function updateLevelUI(){
+  if(!searchState) return;
+  const{freq,currentDB,ear}=searchState,fStr=freq>=1000?(freq/1000)+'k Hz':freq+' Hz',col=EAR_COLOR[ear];
+  document.getElementById('level-indicator').style.display='block';
+  document.getElementById('search-freq-label').textContent=fStr;
+  const dbVal=Math.max(0,currentDB);
+  document.getElementById('current-db-display').textContent=dbVal;
+  document.getElementById('current-db-display').style.color=col;
+  document.getElementById('level-bar').style.width=Math.max(0,Math.min(100,dbVal/80*100))+'%';
+  document.getElementById('level-bar').style.background=col;
+  document.getElementById('bracket-dots').innerHTML=searchState.history.slice(-14).map(h=>`<span style="width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;background:${h.heard?col+'22':'rgba(200,50,50,0.12)'};color:${h.heard?col:'#e05'};border:1px solid ${h.heard?col+'66':'rgba(200,50,50,0.35)'};">${h.heard?'✓':'✗'}</span>`).join('');
+  document.getElementById('audio-prompt').textContent='('+ear+') '+fStr+' at '+dbVal+' dB HL — did you hear it?';
+  document.getElementById('replay-row').style.display='block';
 }
-
-function playCurrentTone(duration = 1.5) {
-  if (!searchState) return;
-  if (toneOsc) { try { toneOsc.stop(); } catch(e){} toneOsc = null; }
-
-  const actx = getCtx();
-  const osc = actx.createOscillator();
-  const gain = actx.createGain();
-  // Stereo panner: R ear = +1, L ear = -1
-  const panner = actx.createStereoPanner ? actx.createStereoPanner() : null;
-
-  osc.type = 'sine';
-  osc.frequency.value = searchState.freq;
-
-  const g = dBHLtoGain(searchState.currentDB);
-  gain.gain.setValueAtTime(0, actx.currentTime);
-  gain.gain.linearRampToValueAtTime(g, actx.currentTime + 0.05);
-  gain.gain.setValueAtTime(g, actx.currentTime + duration - 0.15);
-  gain.gain.linearRampToValueAtTime(0, actx.currentTime + duration);
-
-  if (panner) {
-    panner.pan.value = searchState.ear === 'R' ? 1.0 : -1.0;
-    osc.connect(gain); gain.connect(panner); panner.connect(actx.destination);
-  } else {
-    osc.connect(gain); gain.connect(actx.destination);
-  }
-
-  osc.start(); osc.stop(actx.currentTime + duration + 0.05);
-  toneOsc = osc;
-  drawAudiogram();
+function playCurrentTone(duration=1.5){
+  if(!searchState) return;
+  if(toneOsc){try{toneOsc.stop();}catch(e){}toneOsc=null;}
+  const actx=getCtx(),osc=actx.createOscillator(),gain=actx.createGain();
+  const panner=actx.createStereoPanner?actx.createStereoPanner():null;
+  osc.type='sine'; osc.frequency.value=searchState.freq;
+  const g=dBHLtoGain(searchState.currentDB);
+  gain.gain.setValueAtTime(0,actx.currentTime);
+  gain.gain.linearRampToValueAtTime(g,actx.currentTime+0.05);
+  gain.gain.setValueAtTime(g,actx.currentTime+duration-0.15);
+  gain.gain.linearRampToValueAtTime(0,actx.currentTime+duration);
+  if(panner){panner.pan.value=searchState.ear==='R'?1:-1;osc.connect(gain);gain.connect(panner);panner.connect(actx.destination);}
+  else{osc.connect(gain);gain.connect(actx.destination);}
+  osc.start(); osc.stop(actx.currentTime+duration+0.05); toneOsc=osc; drawAudiogram();
 }
-
-function replayCurrentTone() {
-  if (!searchState) return;
-  playCurrentTone();
+function replayCurrentTone(){if(searchState) playCurrentTone();}
+function enableResponseBtns(on){const b=document.getElementById('response-btns');b.style.opacity=on?'1':'0.35';b.style.pointerEvents=on?'auto':'none';}
+function markHeard(){
+  if(!searchState) return;
+  const db=searchState.currentDB; searchState.history.push({db,heard:true});
+  if(!searchState.levelResponses[db]) searchState.levelResponses[db]={heard:0,total:0};
+  searchState.levelResponses[db].heard++; searchState.levelResponses[db].total++;
+  searchState.lastDirection='down';
+  if(searchState.levelResponses[db].heard>=2){confirmThreshold(db);return;}
+  searchState.currentDB=Math.max(0,db-10); updateLevelUI(); setTimeout(playCurrentTone,500);
 }
-
-function enableResponseBtns(on) {
-  const btns = document.getElementById('response-btns');
-  btns.style.opacity = on ? '1' : '0.35';
-  btns.style.pointerEvents = on ? 'auto' : 'none';
+function markMissed(){
+  if(!searchState) return;
+  const db=searchState.currentDB; searchState.history.push({db,heard:false});
+  if(!searchState.levelResponses[db]) searchState.levelResponses[db]={heard:0,total:0};
+  searchState.levelResponses[db].total++; searchState.lastDirection='up';
+  searchState.currentDB=Math.min(80,db+5); updateLevelUI(); setTimeout(playCurrentTone,500);
 }
-
-function markHeard() {
-  if (!searchState) return;
-  const db = searchState.currentDB;
-  searchState.history.push({ db, heard: true });
-
-  // Track responses per level for the 2-ascending criterion
-  if (!searchState.levelResponses[db]) searchState.levelResponses[db] = { heard: 0, total: 0 };
-  searchState.levelResponses[db].heard++;
-  searchState.levelResponses[db].total++;
-
-  const prevDir = searchState.lastDirection;
-  searchState.lastDirection = 'down'; // hearing it → we came from above or will descend
-
-  // THRESHOLD CRITERION: 2 heard responses at the same level on ascending presentations
-  // An ascending presentation = we arrived at this level from below (lastDirection was 'up')
-  // We satisfy it if we have 2 "heard" at this level across ascending runs
-  const resp = searchState.levelResponses[db];
-  if (resp.heard >= 2) {
-    confirmThreshold(db);
-    return;
-  }
-
-  // Descend 10 dB — look for lower threshold
-  searchState.currentDB = Math.max(0, db - 10);
-  updateLevelUI();
-  setTimeout(playCurrentTone, 500);
-}
-
-function markMissed() {
-  if (!searchState) return;
-  const db = searchState.currentDB;
-  searchState.history.push({ db, heard: false });
-
-  if (!searchState.levelResponses[db]) searchState.levelResponses[db] = { heard: 0, total: 0 };
-  searchState.levelResponses[db].total++;
-
-  searchState.lastDirection = 'up'; // missed → ascending
-
-  // Ascend 5 dB
-  searchState.currentDB = Math.min(80, db + 5);
-  updateLevelUI();
-  setTimeout(playCurrentTone, 500);
-}
-
-function confirmThreshold(db) {
-  const { freq, ear } = searchState;
-  audiogramData[ear][freq] = db;
-  searchState.confirmed = true;
-  searchState = null;
-
-  if (activeFreqBtn) {
-    activeFreqBtn.classList.remove('playing');
-    activeFreqBtn.classList.add(db <= 25 ? 'heard' : 'missed');
-    activeFreqBtn.style.borderColor = EAR_COLOR[ear];
-    const sub = activeFreqBtn.querySelector('.freq-hz');
-    if (sub) sub.textContent = db + ' dBHL';
-  }
-
-  document.getElementById('level-indicator').style.display = 'none';
-  document.getElementById('replay-row').style.display = 'none';
+function confirmThreshold(db){
+  const{freq,ear}=searchState; audiogramData[ear][freq]=db; searchState=null;
+  if(activeFreqBtn){activeFreqBtn.classList.remove('playing');activeFreqBtn.classList.add(db<=25?'heard':'missed');activeFreqBtn.style.borderColor=EAR_COLOR[ear];const sub=activeFreqBtn.querySelector('.freq-hz');if(sub)sub.textContent=db+' dBHL';}
+  document.getElementById('level-indicator').style.display='none';
+  document.getElementById('replay-row').style.display='none';
   enableResponseBtns(false);
-
-  const fStr = freq >= 1000 ? (freq/1000)+'k Hz' : freq+' Hz';
-  const cat = db <= 25 ? 'Normal' : db <= 40 ? 'Mild' : db <= 55 ? 'Moderate' : 'Significant';
-  document.getElementById('audio-prompt').textContent =
-    '✓ ' + (ear === 'R' ? 'R' : 'L') + ' threshold: ' + fStr + ' = ' + db + ' dB HL (' + cat + ')';
-
-  showToast((ear === 'R' ? 'R' : 'L') + ' ' + fStr + ': ' + db + ' dB HL');
-  drawAudiogram();
-  updateThresholdSummary();
-  checkAudioComplete();
+  const fStr=freq>=1000?(freq/1000)+'k Hz':freq+' Hz';
+  const cat=db<=25?'Normal':db<=40?'Mild':db<=55?'Moderate':'Significant';
+  document.getElementById('audio-prompt').textContent='✓ '+(ear==='R'?'R':'L')+' threshold: '+fStr+' = '+db+' dB HL ('+cat+')';
+  showToast((ear==='R'?'R':'L')+' '+fStr+': '+db+' dB HL'); drawAudiogram(); updateThresholdSummary(); checkAudioComplete();
 }
-
-function updateThresholdSummary() {
-  const rData = audiogramData.R, lData = audiogramData.L;
-  const hasAny = Object.keys(rData).length + Object.keys(lData).length > 0;
-  if (!hasAny) return;
-
-  document.getElementById('threshold-summary').style.display = 'block';
-  const catLabel = db => db <= 25 ? 'Normal' : db <= 40 ? 'Mild' : db <= 55 ? 'Moderate' : 'Severe';
-
-  const rows = freqs.map(f => {
-    const r = rData[f]; const l = lData[f];
-    if (r === undefined && l === undefined) return '';
-    const fStr = f >= 1000 ? (f/1000)+'k Hz' : f+' Hz';
-    const rCell = r !== undefined
-      ? `<span style="color:#e53e3e;font-family:'DM Mono',monospace;font-weight:600;font-size:15px">${r}</span><span style="font-size:9px;color:var(--text3)"> dB</span>`
-      : `<span style="color:var(--text3);font-size:12px">—</span>`;
-    const lCell = l !== undefined
-      ? `<span style="color:#3b82f6;font-family:'DM Mono',monospace;font-weight:600;font-size:15px">${l}</span><span style="font-size:9px;color:var(--text3)"> dB</span>`
-      : `<span style="color:var(--text3);font-size:12px">—</span>`;
-    return `<div style="display:flex;align-items:center;padding:9px 0;border-bottom:0.5px solid var(--card-border);">
-      <span style="font-size:13px;font-weight:500;flex:1">${fStr}</span>
-      <span style="min-width:56px;text-align:right">${rCell}</span>
-      <span style="min-width:56px;text-align:right">${lCell}</span>
-    </div>`;
+function updateThresholdSummary(){
+  const rD=audiogramData.R,lD=audiogramData.L;
+  if(!Object.keys(rD).length&&!Object.keys(lD).length) return;
+  document.getElementById('threshold-summary').style.display='block';
+  const header=`<div style="display:flex;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;padding:0 0 6px;border-bottom:1.5px solid var(--card-border);margin-bottom:2px;"><span style="flex:1;color:var(--text2)">Freq</span><span style="min-width:56px;text-align:right;color:#e53e3e">Right</span><span style="min-width:56px;text-align:right;color:#3b82f6">Left</span></div>`;
+  const rows=freqs.map(f=>{
+    const r=rD[f],l=lD[f]; if(r===undefined&&l===undefined) return '';
+    const fStr=f>=1000?(f/1000)+'k Hz':f+' Hz';
+    const rCell=r!==undefined?`<span style="color:#e53e3e;font-family:'DM Mono',monospace;font-weight:600;font-size:15px">${r}</span><span style="font-size:9px;color:var(--text3)"> dB</span>`:`<span style="color:var(--text3);font-size:12px">—</span>`;
+    const lCell=l!==undefined?`<span style="color:#3b82f6;font-family:'DM Mono',monospace;font-weight:600;font-size:15px">${l}</span><span style="font-size:9px;color:var(--text3)"> dB</span>`:`<span style="color:var(--text3);font-size:12px">—</span>`;
+    return `<div style="display:flex;align-items:center;padding:9px 0;border-bottom:0.5px solid var(--card-border);"><span style="font-size:13px;font-weight:500;flex:1">${fStr}</span><span style="min-width:56px;text-align:right">${rCell}</span><span style="min-width:56px;text-align:right">${lCell}</span></div>`;
   }).join('');
-
-  const header = `<div style="display:flex;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;padding:0 0 6px;border-bottom:1.5px solid var(--card-border);margin-bottom:2px;">
-    <span style="flex:1;color:var(--text2)">Freq</span>
-    <span style="min-width:56px;text-align:right;color:#e53e3e">Right</span>
-    <span style="min-width:56px;text-align:right;color:#3b82f6">Left</span>
-  </div>`;
-
-  document.getElementById('threshold-rows').innerHTML = header + rows;
+  document.getElementById('threshold-rows').innerHTML=header+rows;
+}
+function checkAudioComplete(){
+  if(Object.keys(audiogramData.R).length>=6||Object.keys(audiogramData.L).length>=6)
+    document.getElementById('audio-complete').style.display='flex';
+}
+function resetEar(ear){
+  if(searchState&&searchState.ear===ear){if(!confirm('Cancel current test and reset '+EAR_LABEL[ear]+'?'))return;searchState=null;if(toneOsc){try{toneOsc.stop();}catch(e){}toneOsc=null;}}
+  audiogramData[ear]={};
+  if(activeEar===ear){refreshFreqButtons();document.getElementById('audio-prompt').textContent='Select a frequency to start threshold search';document.getElementById('level-indicator').style.display='none';document.getElementById('replay-row').style.display='none';enableResponseBtns(false);}
+  if(!Object.keys(audiogramData.R).length&&!Object.keys(audiogramData.L).length){document.getElementById('audio-complete').style.display='none';document.getElementById('threshold-summary').style.display='none';}
+  else updateThresholdSummary();
+  drawAudiogram(); showToast(EAR_LABEL[ear]+' reset');
 }
 
-function checkAudioComplete() {
-  const r = Object.keys(audiogramData.R).length;
-  const l = Object.keys(audiogramData.L).length;
-  if (r >= 6 || l >= 6) {
-    document.getElementById('audio-complete').style.display = 'flex';
-    if (r >= 6 && l >= 6) showToast('Both ears complete ✓');
-  }
+// ── TINNITUS (UPDATED) ──
+let tinOsc=null,tinGain=null,tinNoiseType='white',tinEar='R';
+function setTinEar(ear){
+  tinEar=ear;
+  ['R','L','B'].forEach(e=>{
+    const btn=document.getElementById('tin-ear-'+e);
+    btn.className='seg-btn'+(e===ear?' active-'+(e==='R'?'red':e==='L'?'blue':'teal'):'');
+  });
+  if(tinOsc) playTinnitusRef();
 }
-
-function resetEar(ear) {
-  if (searchState && searchState.ear === ear) {
-    if (!confirm('Cancel current test and reset ' + EAR_LABEL[ear] + '?')) return;
-    searchState = null;
-    if (toneOsc) { try { toneOsc.stop(); } catch(e){} toneOsc = null; }
-  }
-  audiogramData[ear] = {};
-  if (activeEar === ear) {
-    refreshFreqButtons();
-    document.getElementById('audio-prompt').textContent = 'Select a frequency to start threshold search';
-    document.getElementById('level-indicator').style.display = 'none';
-    document.getElementById('replay-row').style.display = 'none';
-    enableResponseBtns(false);
-  }
-  const r = Object.keys(audiogramData.R).length + Object.keys(audiogramData.L).length;
-  if (r === 0) {
-    document.getElementById('audio-complete').style.display = 'none';
-    document.getElementById('threshold-summary').style.display = 'none';
+function setTinType(type){
+  document.getElementById('tin-type-tonal').className='seg-btn'+(type==='tonal'?' active-teal':'');
+  document.getElementById('tin-type-noise').className='seg-btn'+(type==='noise'?' active-teal':'');
+  document.getElementById('tin-tonal-section').style.display=type==='tonal'?'block':'none';
+  document.getElementById('tin-noise-section').style.display=type==='noise'?'block':'none';
+  stopTinnitus();
+}
+function setNoiseType(type,btn){
+  tinNoiseType=type;
+  document.querySelectorAll('#noise-type-btns .btn-half').forEach(b=>b.classList.remove('heard'));
+  btn.classList.add('heard');
+  document.getElementById('narrowband-freq').style.display=type==='narrowband'?'block':'none';
+  if(tinOsc) playTinnitusRef();
+}
+function updatePitch(){const f=parseInt(document.getElementById('pitch-slider').value);document.getElementById('pitch-val').textContent=f>=1000?(f/1000).toFixed(1)+' kHz':f+' Hz';if(tinOsc)tinOsc.frequency.value=f;}
+function updateLoud(){const l=parseInt(document.getElementById('loud-slider').value);document.getElementById('loud-val').textContent=l+' / 10';if(tinGain)tinGain.gain.value=l/35;}
+function updateNBFreq(){const f=parseInt(document.getElementById('nb-freq-slider').value);document.getElementById('nb-freq-val').textContent=f>=1000?(f/1000).toFixed(1)+' kHz':f+' Hz';}
+function updateNoiseLoud(){const l=parseInt(document.getElementById('noise-loud-slider').value);document.getElementById('noise-loud-val').textContent=l+' / 10';if(tinGain)tinGain.gain.value=l/35;}
+function playTinnitusRef(){
+  stopTinnitus();
+  const ctx=getCtx(); tinGain=ctx.createGain();
+  const isTonal=document.getElementById('tin-tonal-section').style.display!=='none';
+  if(isTonal){
+    tinOsc=ctx.createOscillator(); tinOsc.type='sine';
+    tinOsc.frequency.value=parseInt(document.getElementById('pitch-slider').value);
+    tinGain.gain.value=parseInt(document.getElementById('loud-slider').value)/35;
+    tinOsc.connect(tinGain);
   } else {
-    updateThresholdSummary();
+    // Build noise based on type
+    const bufSize=ctx.sampleRate*2;
+    const buffer=ctx.createBuffer(1,bufSize,ctx.sampleRate);
+    const data=buffer.getChannelData(0);
+    if(tinNoiseType==='white'||tinNoiseType==='pulsatile'){
+      for(let i=0;i<bufSize;i++) data[i]=(Math.random()*2-1);
+    } else {
+      // Pink / narrowband: start with white, apply filtering
+      let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+      for(let i=0;i<bufSize;i++){
+        const wh=Math.random()*2-1;
+        b0=0.99886*b0+wh*0.0555179;b1=0.99332*b1+wh*0.0750759;b2=0.96900*b2+wh*0.1538520;
+        b3=0.86650*b3+wh*0.3104856;b4=0.55000*b4+wh*0.5329522;b5=-0.7616*b5-wh*0.0168980;
+        data[i]=(b0+b1+b2+b3+b4+b5+b6+wh*0.5362)*0.11;b6=wh*0.115926;
+      }
+    }
+    const src=ctx.createBufferSource(); src.buffer=buffer; src.loop=true;
+    if(tinNoiseType==='narrowband'){
+      // Add bandpass filter centered on nb-freq-slider
+      const bpf=ctx.createBiquadFilter(); bpf.type='bandpass';
+      bpf.frequency.value=parseInt(document.getElementById('nb-freq-slider').value);
+      bpf.Q.value=8;
+      src.connect(bpf); bpf.connect(tinGain);
+    } else {
+      src.connect(tinGain);
+    }
+    if(tinNoiseType==='pulsatile'){
+      // LFO for pulsing
+      const lfo=ctx.createOscillator(),lfoGain=ctx.createGain();
+      lfo.frequency.value=1.1; lfoGain.gain.value=0.5;
+      lfo.connect(lfoGain); lfoGain.connect(tinGain.gain);
+      lfo.start();
+    }
+    src.start(); tinOsc=src;
+    tinGain.gain.value=parseInt(document.getElementById('noise-loud-slider').value)/35;
   }
-  drawAudiogram();
-  showToast(EAR_LABEL[ear] + ' reset');
+  // Pan to ear
+  const panner=ctx.createStereoPanner?ctx.createStereoPanner():null;
+  if(panner){panner.pan.value=tinEar==='R'?1:tinEar==='L'?-1:0;tinGain.connect(panner);panner.connect(ctx.destination);}
+  else{tinGain.connect(ctx.destination);}
+  if(tinOsc.start&&tinOsc!==tinOsc) tinOsc.start();
+  document.getElementById('t-play-btn').textContent='▶ Playing…';
 }
-
-function resetAudiogram() {
-  resetEar('R'); resetEar('L');
-  document.getElementById('threshold-rows').innerHTML = '';
+function stopTinnitus(){
+  if(tinOsc){try{tinOsc.stop();}catch(e){}tinOsc=null;tinGain=null;}
+  const btn=document.getElementById('t-play-btn');if(btn)btn.textContent='▶ Play';
 }
-
-
-// ── TINNITUS ──
-let tinOsc = null, tinGain = null;
-
-function updatePitch() {
-  const f = parseInt(document.getElementById('pitch-slider').value);
-  document.getElementById('pitch-val').textContent = f >= 1000 ? (f/1000).toFixed(1)+' kHz' : f+' Hz';
-  if (tinOsc) tinOsc.frequency.value = f;
-}
-
-function updateLoud() {
-  const l = parseInt(document.getElementById('loud-slider').value);
-  document.getElementById('loud-val').textContent = l + ' / 10';
-  if (tinGain) tinGain.gain.value = l / 35;
-}
-
-function playTinnitusRef() {
+function saveTinnitus(){
   stopTinnitus();
-  const ctx = getCtx();
-  tinOsc = ctx.createOscillator();
-  tinGain = ctx.createGain();
-  const f = parseInt(document.getElementById('pitch-slider').value);
-  const l = parseInt(document.getElementById('loud-slider').value);
-  tinOsc.type = 'sine'; tinOsc.frequency.value = f;
-  tinGain.gain.value = l / 35;
-  tinOsc.connect(tinGain); tinGain.connect(ctx.destination);
-  tinOsc.start();
-  document.getElementById('t-play-btn').textContent = '▶ Playing…';
+  const isTonal=document.getElementById('tin-tonal-section').style.display!=='none';
+  const earLabel=tinEar==='R'?'Right':tinEar==='L'?'Left':'Both ears';
+  let label;
+  if(isTonal){const f=parseInt(document.getElementById('pitch-slider').value),l=parseInt(document.getElementById('loud-slider').value),fStr=f>=1000?(f/1000).toFixed(1)+' kHz':f+' Hz';label=fStr+' · Level '+l+' · '+earLabel;}
+  else{label=tinNoiseType.charAt(0).toUpperCase()+tinNoiseType.slice(1)+' noise · '+earLabel;}
+  showToast('Saved: '+label);
 }
 
-function stopTinnitus() {
-  if (tinOsc) { try { tinOsc.stop(); } catch(e){} tinOsc = null; tinGain = null; }
-  const btn = document.getElementById('t-play-btn');
-  if (btn) btn.textContent = '▶ Play tone';
+// ── OAE ──
+let oaeScanInterval=null,oaeChartInst=null,oaeTrendInst=null;
+function startOAE(){
+  if(oaeScanInterval) return;
+  const btn=document.getElementById('oae-btn'); btn.disabled=true;
+  document.getElementById('scan-ring').style.display='block';
+  document.getElementById('scan-icon').style.display='none';
+  document.getElementById('scan-pct').style.display='block';
+  const pill=document.getElementById('oae-pill'); pill.textContent='Scanning'; pill.className='pill pill-amber';
+  document.getElementById('oae-results').style.display='none';
+  const msgs=['Sending f1, f2 stimulus tones…','Detecting DP response at 2f1−f2…','Coherent averaging (64 sweeps)…','FFT extraction + noise floor gating…','Comparing to normative ranges…','Generating cochlear fitness score…'];
+  let pct=0,mi=0; document.getElementById('scan-msg').textContent=msgs[0];
+  oaeScanInterval=setInterval(()=>{
+    pct+=1.1; const p=Math.min(100,pct);
+    document.getElementById('oae-progress').style.width=p+'%';
+    document.getElementById('scan-pct').textContent=Math.round(p)+'%';
+    const mIdx=Math.floor((p/100)*msgs.length);if(mIdx!==mi&&mIdx<msgs.length){mi=mIdx;document.getElementById('scan-msg').textContent=msgs[mi];}
+    if(pct>=100){clearInterval(oaeScanInterval);oaeScanInterval=null;document.getElementById('scan-ring').style.display='none';document.getElementById('scan-icon').style.display='block';document.getElementById('scan-pct').style.display='none';document.getElementById('scan-msg').textContent='✓ Scan complete — DP-gram ready';pill.textContent='Complete';pill.className='pill pill-teal';btn.disabled=false;btn.textContent='↺ Repeat scan';showOAEResults();}
+  },55);
 }
-
-function saveTinnitus() {
-  stopTinnitus();
-  const f = parseInt(document.getElementById('pitch-slider').value);
-  const l = parseInt(document.getElementById('loud-slider').value);
-  const fStr = f >= 1000 ? (f/1000).toFixed(1)+' kHz' : f+' Hz';
-  showToast('Saved: ' + fStr + ' · Level ' + l);
+function showOAEResults(){
+  document.getElementById('oae-results').style.display='block';
+  const labels=['1k','1.5k','2k','3k','4k','6k'],dp=[8.2,7.8,9.1,8.5,6.3,4.1],noise=[1.2,1.5,1.1,1.3,1.4,1.6];
+  const snr=dp.map((v,i)=>+(v-noise[i]).toFixed(1));
+  document.getElementById('snr-chips').innerHTML=labels.map((f,i)=>{const s=snr[i],c=s>=6?'teal':s>=3?'amber':'red';return`<div class="snr-chip"><div class="snr-freq-lbl">${f} Hz</div><div class="snr-db ${c}">${s}</div><div class="snr-tag ${c}">SNR dB</div></div>`;}).join('');
+  if(oaeChartInst) oaeChartInst.destroy();
+  oaeChartInst=new Chart(document.getElementById('oaeChart').getContext('2d'),{type:'bar',data:{labels,datasets:[{label:'DP amplitude',data:dp,backgroundColor:'rgba(29,158,117,0.75)',borderRadius:4},{label:'Noise floor',data:noise,backgroundColor:'rgba(0,0,0,0.15)',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:0,max:14,ticks:{color:'rgba(26,35,64,0.45)',font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{color:'rgba(26,35,64,0.45)',font:{size:10}},grid:{display:false}}}}});
+  initOAETrend(); showToast('OAE scan complete ✓');
 }
-
-// ── OAE SCAN ──
-let oaeScanInterval = null;
-let oaeChartInst = null, oaeTrendInst = null;
-
-function startOAE() {
-  if (oaeScanInterval) return;
-  const btn = document.getElementById('oae-btn');
-  btn.disabled = true;
-  document.getElementById('scan-ring').style.display = 'block';
-  document.getElementById('scan-icon').style.display = 'none';
-  document.getElementById('scan-pct').style.display = 'block';
-  const pill = document.getElementById('oae-pill');
-  pill.textContent = 'Scanning'; pill.className = 'pill pill-amber';
-  document.getElementById('oae-results').style.display = 'none';
-
-  const msgs = [
-    'Sending f1, f2 stimulus tones…',
-    'Detecting DP response at 2f1−f2…',
-    'Coherent averaging (64 sweeps)…',
-    'FFT extraction + noise floor gating…',
-    'Comparing to normative ranges…',
-    'Generating cochlear fitness score…'
-  ];
-  let pct = 0, mi = 0;
-  document.getElementById('scan-msg').textContent = msgs[0];
-
-  oaeScanInterval = setInterval(() => {
-    pct += 1.1;
-    const p = Math.min(100, pct);
-    document.getElementById('oae-progress').style.width = p + '%';
-    document.getElementById('scan-pct').textContent = Math.round(p) + '%';
-    const mIdx = Math.floor((p / 100) * msgs.length);
-    if (mIdx !== mi && mIdx < msgs.length) { mi = mIdx; document.getElementById('scan-msg').textContent = msgs[mi]; }
-    if (pct >= 100) {
-      clearInterval(oaeScanInterval); oaeScanInterval = null;
-      document.getElementById('scan-ring').style.display = 'none';
-      document.getElementById('scan-icon').style.display = 'block';
-      document.getElementById('scan-pct').style.display = 'none';
-      document.getElementById('scan-msg').textContent = '✓ Scan complete — DP-gram ready';
-      pill.textContent = 'Complete'; pill.className = 'pill pill-teal';
-      btn.disabled = false; btn.textContent = '↺ Repeat scan';
-      showOAEResults();
-    }
-  }, 55);
-}
-
-function showOAEResults() {
-  document.getElementById('oae-results').style.display = 'block';
-  const labels = ['1k','1.5k','2k','3k','4k','6k'];
-  const dp = [8.2, 7.8, 9.1, 8.5, 6.3, 4.1];
-  const noise = [1.2, 1.5, 1.1, 1.3, 1.4, 1.6];
-  const snr = dp.map((v,i) => +(v - noise[i]).toFixed(1));
-
-  const chips = document.getElementById('snr-chips');
-  chips.innerHTML = labels.map((f,i) => {
-    const s = snr[i]; const c = s >= 6 ? 'teal' : s >= 3 ? 'amber' : 'red';
-    return `<div class="snr-chip"><div class="snr-freq-lbl">${f} Hz</div><div class="snr-db ${c}">${s}</div><div class="snr-tag ${c}">SNR dB</div></div>`;
-  }).join('');
-
-  if (oaeChartInst) oaeChartInst.destroy();
-  const ctx = document.getElementById('oaeChart').getContext('2d');
-  oaeChartInst = new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels,
-      datasets: [
-        { label: 'DP amplitude', data: dp, backgroundColor: 'rgba(29,158,117,0.75)', borderRadius: 4 },
-        { label: 'Noise floor', data: noise, backgroundColor: 'rgba(0,0,0,0.15)', borderRadius: 4 }
-      ]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        y: { min: 0, max: 14, ticks: { color: 'rgba(26,35,64,0.45)', font: { size: 10 } }, grid: { color: 'rgba(0,0,0,0.05)' } },
-        x: { ticks: { color: 'rgba(26,35,64,0.45)', font: { size: 10 } }, grid: { display: false } }
-      }
-    }
-  });
-  initOAETrend();
-  showToast('OAE scan complete ✓');
-}
-
-function initOAETrend() {
-  const el = document.getElementById('oaeTrend');
-  if (!el) return;
-  if (oaeTrendInst) return;
-  oaeTrendInst = new Chart(el.getContext('2d'), {
-    type: 'line',
-    data: {
-      labels: ['W1','W2','W3','W4','W5','W6','W7','W8'],
-      datasets: [
-        { label: '2kHz', data: [7.8,8.0,8.2,8.1,8.5,8.8,9.0,9.1], borderColor: '#1D9E75', tension: 0.4, pointRadius: 2, borderWidth: 1.5 },
-        { label: '4kHz', data: [5.5,5.8,5.9,5.7,6.0,6.1,6.2,6.3], borderColor: '#B45A00', tension: 0.4, pointRadius: 2, borderWidth: 1.5 },
-        { label: '6kHz', data: [3.2,3.5,3.4,3.6,3.8,3.9,4.0,4.1], borderColor: '#C0392B', tension: 0.4, pointRadius: 2, borderWidth: 1.5 }
-      ]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        y: { min: 0, max: 14, ticks: { color: 'rgba(26,35,64,0.45)', font: { size: 10 } }, grid: { color: 'rgba(0,0,0,0.05)' } },
-        x: { ticks: { color: 'rgba(26,35,64,0.45)', font: { size: 10 } }, grid: { display: false } }
-      }
-    }
-  });
+function initOAETrend(){
+  const el=document.getElementById('oaeTrend'); if(!el||oaeTrendInst) return;
+  oaeTrendInst=new Chart(el.getContext('2d'),{type:'line',data:{labels:['W1','W2','W3','W4','W5','W6','W7','W8'],datasets:[{label:'2kHz',data:[7.8,8.0,8.2,8.1,8.5,8.8,9.0,9.1],borderColor:'#1D9E75',tension:0.4,pointRadius:2,borderWidth:1.5},{label:'4kHz',data:[5.5,5.8,5.9,5.7,6.0,6.1,6.2,6.3],borderColor:'#B45A00',tension:0.4,pointRadius:2,borderWidth:1.5},{label:'6kHz',data:[3.2,3.5,3.4,3.6,3.8,3.9,4.0,4.1],borderColor:'#C0392B',tension:0.4,pointRadius:2,borderWidth:1.5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:0,max:14,ticks:{color:'rgba(26,35,64,0.45)',font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{color:'rgba(26,35,64,0.45)',font:{size:10}},grid:{display:false}}}}});
 }
 
 // ── CHARTS ──
-let trendInst = null;
-function initTrend() {
-  const el = document.getElementById('trendChart');
-  if (!el || trendInst) return;
-  trendInst = new Chart(el.getContext('2d'), {
-    type: 'line',
-    data: {
-      labels: ['Wk1','Wk2','Wk3','Wk4','Wk5','Wk6','Wk7','Wk8'],
-      datasets: [{
-        data: [78,79,80,78,81,82,83,84],
-        borderColor: '#1D9E75', backgroundColor: 'rgba(29,158,117,0.06)',
-        fill: true, tension: 0.4, pointRadius: 3, pointBackgroundColor: '#1D9E75', borderWidth: 1.5
-      }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        y: { min: 70, max: 100, ticks: { color: 'rgba(26,35,64,0.45)', font: { size: 10 } }, grid: { color: 'rgba(0,0,0,0.05)' } },
-        x: { ticks: { color: 'rgba(26,35,64,0.45)', font: { size: 10 } }, grid: { display: false } }
-      }
-    }
-  });
+let trendInst=null;
+function initTrend(){
+  const el=document.getElementById('trendChart'); if(!el||trendInst) return;
+  trendInst=new Chart(el.getContext('2d'),{type:'line',data:{labels:['Wk1','Wk2','Wk3','Wk4','Wk5','Wk6','Wk7','Wk8'],datasets:[{data:[78,79,80,78,81,82,83,84],borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.06)',fill:true,tension:0.4,pointRadius:3,pointBackgroundColor:'#1D9E75',borderWidth:1.5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:70,max:100,ticks:{color:'rgba(26,35,64,0.45)',font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{color:'rgba(26,35,64,0.45)',font:{size:10}},grid:{display:false}}}}});
 }
-
-let doseInst = null;
-function initDoseChart() {
-  const el = document.getElementById('doseChart');
-  if (!el || doseInst) return;
-  const colors = [52,58,65,70,88,74,68,71,72,69,75,0].map(v =>
-    v >= 85 ? 'rgba(192,57,43,0.75)' : v >= 70 ? 'rgba(180,90,0,0.65)' : 'rgba(29,158,117,0.7)'
-  );
-  doseInst = new Chart(el.getContext('2d'), {
-    type: 'bar',
-    data: {
-      labels: ['7a','8a','9a','10a','11a','12p','1p','2p','3p','4p','5p','6p'],
-      datasets: [{ data: [52,58,65,70,88,74,68,71,72,69,75,0], backgroundColor: colors, borderRadius: 3 }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        y: { min: 40, max: 100, ticks: { color: 'rgba(26,35,64,0.45)', font: { size: 10 } }, grid: { color: 'rgba(0,0,0,0.05)' } },
-        x: { ticks: { color: 'rgba(26,35,64,0.45)', font: { size: 10 } }, grid: { display: false } }
-      }
-    }
-  });
+let doseInst=null;
+function initDoseChart(){
+  const el=document.getElementById('doseChart'); if(!el||doseInst) return;
+  const colors=[52,58,65,70,88,74,68,71,72,69,75,0].map(v=>v>=85?'rgba(192,57,43,0.75)':v>=70?'rgba(180,90,0,0.65)':'rgba(29,158,117,0.7)');
+  doseInst=new Chart(el.getContext('2d'),{type:'bar',data:{labels:['7a','8a','9a','10a','11a','12p','1p','2p','3p','4p','5p','6p'],datasets:[{data:[52,58,65,70,88,74,68,71,72,69,75,0],backgroundColor:colors,borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:40,max:100,ticks:{color:'rgba(26,35,64,0.45)',font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{color:'rgba(26,35,64,0.45)',font:{size:10}},grid:{display:false}}}}});
 }
 
 // ── DEVICE ──
-function selectDome(type) {
-  const open = document.getElementById('dome-open');
-  const meas = document.getElementById('dome-measure');
-  if (type === 'open') {
-    open.classList.add('active'); meas.classList.remove('active');
-    open.querySelector('.dome-indicator').innerHTML = '<span style="color:var(--teal)">● Active</span>';
-    meas.querySelector('.dome-indicator').innerHTML = '<span style="color:var(--text3)">○ Inactive</span>';
-    showToast('Open dome active — audio streaming mode');
-  } else {
-    meas.classList.add('active'); open.classList.remove('active');
-    meas.querySelector('.dome-indicator').innerHTML = '<span style="color:var(--teal)">● Active</span>';
-    open.querySelector('.dome-indicator').innerHTML = '<span style="color:var(--text3)">○ Inactive</span>';
-    showToast('Measurement dome active — OAE/audiogram mode');
+function selectDome(type){
+  const open=document.getElementById('dome-open'),meas=document.getElementById('dome-measure');
+  if(type==='open'){open.classList.add('active');meas.classList.remove('active');open.querySelector('.dome-indicator').innerHTML='<span style="color:var(--teal)">● Active</span>';meas.querySelector('.dome-indicator').innerHTML='<span style="color:var(--text3)">○ Inactive</span>';showToast('Open dome active — audio streaming mode');}
+  else{meas.classList.add('active');open.classList.remove('active');meas.querySelector('.dome-indicator').innerHTML='<span style="color:var(--teal)">● Active</span>';open.querySelector('.dome-indicator').innerHTML='<span style="color:var(--text3)">○ Inactive</span>';showToast('Measurement dome active — OAE/audiogram mode');}
+}
+
+// ── CALIBRATION (NEW) ──
+let calStep=0,calDone=false,calInterval=null;
+function runCalibration(){
+  if(calDone){showToast('Already calibrated ✓');return;}
+  if(calStep===0){
+    calStep=1;
+    document.getElementById('cal-num-1').className='cal-num active';
+    document.getElementById('cal-btn').textContent='▶ Check seal';
+  } else if(calStep===1){
+    calStep=2;
+    document.getElementById('cal-num-1').className='cal-num done'; document.getElementById('cal-num-1').textContent='✓';
+    document.getElementById('cal-num-2').className='cal-num active';
+    document.getElementById('cal-btn').disabled=true; document.getElementById('cal-btn').textContent='Measuring…';
+    document.getElementById('cal-progress-wrap').style.display='block';
+    let p=0;
+    const msgs=['Measuring seal…','Sending 1 kHz probe tone…','Analysing canal response…','Computing calibration offset…','Verifying signal stability…'];
+    let mi=0; document.getElementById('cal-msg').textContent=msgs[0];
+    calInterval=setInterval(()=>{
+      p+=2; document.getElementById('cal-bar').style.width=Math.min(100,p)+'%';
+      const ni=Math.floor((p/100)*msgs.length); if(ni!==mi&&ni<msgs.length){mi=ni;document.getElementById('cal-msg').textContent=msgs[mi];}
+      if(p>=100){
+        clearInterval(calInterval);
+        document.getElementById('cal-num-2').className='cal-num done'; document.getElementById('cal-num-2').textContent='✓';
+        document.getElementById('cal-step-3').style.display='flex';
+        document.getElementById('cal-pill').textContent='Complete ✓'; document.getElementById('cal-pill').className='pill pill-teal';
+        document.getElementById('cal-btn').textContent='✓ Calibrated — all tests ready';
+        document.getElementById('cal-btn').style.background='rgba(29,158,117,0.15)';
+        document.getElementById('cal-btn').style.color='#0F6E56';
+        document.getElementById('cal-btn').disabled=false;
+        calDone=true; showToast('Seal confirmed ✓ Calibration complete');
+      }
+    },60);
   }
 }
 
-// ── INIT ──
-setTimeout(() => { initTrend(); initDoseChart(); drawAudiogram(); }, 200);
+// ── REPORT ──
+const reportState={audiogram:true,dosimetry:true,tinnitus:true,oae:true};
+function toggleReport(key){
+  reportState[key]=!reportState[key];
+  const el=document.getElementById('rcheck-'+key);
+  el.className='report-check'+(reportState[key]?' on':'');
+  el.textContent=reportState[key]?'✓':'';
+}
+function selectAllReport(val){
+  ['audiogram','dosimetry','tinnitus','oae'].forEach(k=>{reportState[k]=val;const el=document.getElementById('rcheck-'+k);el.className='report-check'+(val?' on':'');el.textContent=val?'✓':'';});
+}
+
+// ── HARRY AI CHAT ──
+const LONGITUDINAL_DATA = {
+  tinnitus: [
+    { date: '2026-06-11', freq: 6000, level: 6, ear: 'Right', note: 'User reported louder today' },
+    { date: '2026-06-04', freq: 6000, level: 4, ear: 'Right' },
+    { date: '2026-05-28', freq: 6100, level: 5, ear: 'Right' },
+    { date: '2026-05-21', freq: 6000, level: 4, ear: 'Right' },
+    { date: '2026-05-14', freq: 5900, level: 4, ear: 'Right' },
+  ],
+  oae: [
+    { date: '2026-05-10', score: 82, snr_2k: 9.1, snr_4k: 6.3, snr_6k: 4.1, note: 'Baseline scan' },
+    { date: '2026-04-15', score: 80, snr_2k: 8.8, snr_4k: 6.0, snr_6k: 3.9 },
+  ],
+  noise: [
+    { date: '2026-06-10', peak_db: 94, duration_hours: 3, start_time: '9:00 PM', dose_pct: 87, note: 'Extended high exposure evening session' },
+    { date: '2026-06-09', peak_db: 78, duration_hours: 1.5, dose_pct: 28 },
+    { date: '2026-06-08', peak_db: 72, duration_hours: 2, dose_pct: 18 },
+    { date: '2026-06-05', peak_db: 88, duration_hours: 1, dose_pct: 42 },
+  ],
+  audiogram: [
+    { date: '2026-05-20', ear: 'Right', thresholds: { 250:10, 500:10, 1000:15, 2000:20, 4000:35, 8000:30 }, note: '4kHz notch noted' },
+    { date: '2026-04-01', ear: 'Right', thresholds: { 250:10, 500:10, 1000:10, 2000:15, 4000:30, 8000:25 } },
+  ],
+  cochlear_score: [78,79,80,78,81,82,83,84],
+};
+
+const TINNITUS_KNOWLEDGE = `
+EVIDENCE-BASED TINNITUS COUNSELING KNOWLEDGE (2024-2025):
+
+ACUTE DISTRESS — IMMEDIATE RELIEF (suggest in this order):
+1. SOUND ENRICHMENT via OtoLabs BT device: The user's OtoLabs earbud is a Bluetooth audio device. ALWAYS suggest streaming music, nature sounds, or pink/brown noise directly through it as first-line acute relief. Soft background music at a comfortable level — not masking, just "mixing" with the tinnitus — reduces the contrast that makes tinnitus feel louder. Research (Frontiers Audiol 2024) shows ≥2h/day of sound enrichment significantly reduces tinnitus distress. Pink noise and brown noise are particularly effective for high-frequency tinnitus.
+2. RELAXATION: Tinnitus loudness perception is strongly amplified by stress and anxiety (the limbic system amplifies the signal). Deep diaphragmatic breathing (4-7-8 pattern), progressive muscle relaxation, or a brief mindfulness exercise can reduce perceived loudness within minutes.
+3. ATTENTION REDIRECTION: Tinnitus competes for attention. Engaging in an absorbing task (reading, conversation, gentle exercise) reduces neural resources devoted to tinnitus perception. This is not avoidance — it's a legitimate mechanism.
+4. AVOID SILENCE: Silence increases tinnitus contrast and perceived loudness. Encourage low-level background sound at all times during distress episodes.
+
+MUSIC THERAPY SPECIFICS (via BT device):
+- Customized music therapy (OTO Open 2024, n=1031) reduces both tinnitus perception and anxiety/depression.
+- Avoid music with sudden loud transients; prefer steady, melodic, instrumental music.
+- Volume: comfortable, NOT masking (don't try to drown it out — mix it in).
+- Genres that work well: lo-fi, classical, jazz, ambient, nature soundscapes.
+- Notched music therapy (music filtered to remove the tinnitus frequency) shows additional benefit for tonal tinnitus — relevant for this user's 6kHz tinnitus.
+
+COGNITIVE BEHAVIORAL PRINCIPLES (CBT — strongest evidence base, 2025 RCT Schoisswohl et al.):
+- CBT is the most evidence-based long-term treatment for tinnitus distress.
+- Core reframe: tinnitus loudness ≠ tinnitus distress. The suffering comes from the meaning attached to it, not the sound itself.
+- Catastrophizing ("this will never get better", "I can't function") dramatically amplifies distress. Gently challenge these thoughts.
+- Habituation is the goal: the nervous system CAN learn to filter tinnitus into the background, the same way people stop hearing air conditioning.
+- Acceptance-based approaches (ACT) are emerging as equally effective: acknowledge tinnitus exists, reduce the struggle against it.
+
+TINNITUS RETRAINING THERAPY (TRT):
+- Combines directive counseling + low-level broadband sound therapy.
+- Goal is habituation, not masking.
+- The OtoLabs device is ideal for the sound therapy component.
+
+NOISE EXPOSURE & TINNITUS SPIKES:
+- High noise exposure is a primary trigger for temporary tinnitus worsening (Temporary Threshold Shift mechanism).
+- Recovery typically occurs within 24-72h if further noise exposure is avoided.
+- If tinnitus hasn't returned to baseline within 72h of a noise event, this warrants clinical attention.
+- The 4kHz notch in this user's audiogram is a classic noise-induced pattern.
+
+SLEEP & TINNITUS:
+- Tinnitus is often worst at night (silence + fatigue).
+- Sleep hygiene + low-level background sound (fan, pink noise via BT) is first-line.
+- Avoid screens and stimulants 1h before bed.
+
+LIFESTYLE FACTORS THAT WORSEN TINNITUS:
+- High sodium intake (increases endolymphatic pressure)
+- Caffeine (vasoconstrictive, mixed evidence but often reported as trigger)
+- Alcohol (initially masks then rebounds louder)
+- Sleep deprivation
+- Stress and anxiety (strong bidirectional relationship)
+
+WHEN TO ESCALATE:
+- Pulsatile tinnitus (needs vascular workup)
+- Sudden tinnitus change — unilateral, or accompanied by sudden hearing loss (audiological emergency within 72h)
+- Tinnitus causing severe anxiety, depression, or suicidal ideation → mental health referral immediately
+- No improvement after 3+ months of self-management → audiology referral for formal TRT or CBT program
+
+HARRY'S COUNSELING STYLE:
+- Lead with empathy, then information, then action steps.
+- Normalize: "millions of people have this and learn to live well with it."
+- Never minimize ("just ignore it") but also don't catastrophize.
+- The BT audio device is a key therapeutic tool — suggest it early and specifically.
+- Reference the user's own data when making suggestions.
+`;
+
+function buildHarryContext() {
+  const today = '2026-06-11';
+  const lastOAE = LONGITUDINAL_DATA.oae[0];
+  const daysSinceOAE = Math.round((new Date(today) - new Date(lastOAE.date)) / 86400000);
+  const lastNoise = LONGITUDINAL_DATA.noise[0];
+  const tinToday = LONGITUDINAL_DATA.tinnitus[0];
+  const tinLastWeek = LONGITUDINAL_DATA.tinnitus[1];
+  const tinChange = tinToday.level - tinLastWeek.level;
+  const lastAudiogramDays = Math.round((new Date(today) - new Date(LONGITUDINAL_DATA.audiogram[0].date)) / 86400000);
+
+  return `You are Harry, a cochlear hair cell and AI guide for OtoLabs. Frazzled from concert years but wise. Millennial humor, warm, never preachy. Plain text only, 3-5 sentences. Lead with empathy when user is distressed.
+
+TODAY'S DATE: ${today}
+
+${TINNITUS_KNOWLEDGE}
+
+USER'S LONGITUDINAL HEALTH DATA:
+
+TINNITUS HISTORY (most recent first):
+${LONGITUDINAL_DATA.tinnitus.map(t=>`- ${t.date}: ${t.freq} Hz, Level ${t.level}/10, ${t.ear} ear${t.note?' ('+t.note+')':''}`).join('\n')}
+Current trend: Level ${tinChange>0?'+'+tinChange:tinChange} vs last week. ${tinChange>0?'WORSENING — flag for follow-up.':tinChange<0?'Improving.':'Stable.'}
+
+OAE / COCHLEAR SCANS:
+${LONGITUDINAL_DATA.oae.map(o=>`- ${o.date}: Score ${o.score}, SNR at 2k=${o.snr_2k}dB, 4k=${o.snr_4k}dB, 6k=${o.snr_6k}dB${o.note?' ('+o.note+')':''}`).join('\n')}
+Days since last OAE: ${daysSinceOAE} days. ${daysSinceOAE>28?'OVERDUE — recommend scanning soon.':'On track.'}
+
+NOISE EXPOSURE (recent):
+${LONGITUDINAL_DATA.noise.map(n=>`- ${n.date}: Peak ${n.peak_db}dB, ${n.duration_hours}h exposure${n.start_time?' starting '+n.start_time:''}, dose ${n.dose_pct}%${n.note?' ('+n.note+')':''}`).join('\n')}
+Yesterday (${lastNoise.date}): ${lastNoise.peak_db}dB peak for ${lastNoise.duration_hours}h starting ${lastNoise.start_time} — ${lastNoise.dose_pct}% daily dose. ${lastNoise.dose_pct>80?'HIGH EXPOSURE — likely contributed to tinnitus spike.':''}
+
+AUDIOGRAM:
+- Last test ${LONGITUDINAL_DATA.audiogram[0].date} (${lastAudiogramDays} days ago): 4kHz notch at 35dB HL right ear. Prior test showed 30dB — mild progression.
+
+COCHLEAR FITNESS SCORES (8 weeks): ${LONGITUDINAL_DATA.cochlear_score.join(', ')} — trending upward overall.
+
+AGENT INSTRUCTIONS:
+- When the user mentions symptoms, ALWAYS cross-reference the longitudinal data above.
+- Proactively flag: overdue tests, noise events correlated with symptom spikes, trend changes.
+- Make specific, actionable suggestions (e.g. "run another tinnitus snapshot in 3 days", "your OAE is ${daysSinceOAE} days overdue", "yesterday's noise session likely triggered this").
+- Sound like a knowledgeable friend who just happens to have read every tinnitus paper from 2024-2025.
+- When user is distressed: empathy first, then suggest BT audio enrichment through their OtoLabs device as immediate action, then CBT-informed reframe, then specific next steps from their data.
+- Reference the user's own longitudinal data and noise history when making suggestions.
+- Never say "consult a doctor" as a first response — give real insight first, escalate only if warranted.`;
+}
+
+let chatHistory=[];
+function openHarry(ctx){
+  document.getElementById('chat-overlay').classList.add('open');
+  if(chatHistory.length===0){
+  const greetings={
+    home:`Hey! I pulled up your data before you even asked. Your tinnitus is up 2 points from last week — and I noticed you had a 3-hour noise session at 94dB starting at 9pm yesterday. Coincidence? I think not. Ask me anything.`,
+    tinnitus:`I already see it — your tinnitus is at Level 6 today versus Level 4 last week. That 94dB exposure yesterday evening is almost certainly the culprit. Let's talk about it.`,
+    oae:`Your last OAE was ${Math.round((new Date('2026-06-11') - new Date('2026-05-10')) / 86400000)} days ago — that's overdue. And with your tinnitus spiking this week, now's a good time to run one. Want me to walk you through what to look for?`,
+    hearing:`Your last audiogram showed a 4kHz notch at 35dB — up 5dB from the one before. With yesterday's noise exposure, I'd want to keep an eye on that. Ask me anything.`
+  };
+    addBubble('harry',greetings[ctx]||greetings.home);
+  }
+}
+function closeHarry(){document.getElementById('chat-overlay').classList.remove('open');}
+function closeHarryIfBg(e){if(e.target===document.getElementById('chat-overlay'))closeHarry();}
+function addBubble(role,text){
+  const msgs=document.getElementById('chat-messages');
+  const div=document.createElement('div');
+  div.className='chat-bubble '+role;
+  div.textContent=text;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+  return div;
+}
+function showTyping(){
+  const msgs=document.getElementById('chat-messages');
+  const div=document.createElement('div');
+  div.className='chat-bubble harry'; div.id='typing-indicator';
+  div.innerHTML='<span class="typing-dots"><span></span><span></span><span></span></span>';
+  msgs.appendChild(div); msgs.scrollTop=msgs.scrollHeight;
+}
+function removeTyping(){const el=document.getElementById('typing-indicator');if(el)el.remove();}
+async function sendChat(){
+  const inp=document.getElementById('chat-input');
+  const msg=inp.value.trim(); if(!msg) return;
+  inp.value='';
+  addBubble('user',msg);
+  chatHistory.push({role:'user',content:msg});
+  showTyping();
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:600,system:buildHarryContext(),messages:chatHistory})});
+    const data=await res.json();
+    const reply=data.content?.find(b=>b.type==='text')?.text||"My stereocilia are acting up — try again?";
+    removeTyping(); addBubble('harry',reply);
+    chatHistory.push({role:'assistant',content:reply});
+  }catch(e){removeTyping();addBubble('harry',"Oops — got overstimulated. Give me a sec!");}
+}
+
+setTimeout(()=>{initTrend();initDoseChart();drawAudiogram();},200);
 </script>
 </body>
 </html>
